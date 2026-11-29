@@ -1,0 +1,12 @@
+# Virtual environment (local, never committed)
+.venv/
+
+# Downloaded raw data: feeds and tender documents (cache, can be large)
+data/raw/
+
+# Secrets
+.env
+
+# Python cache
+__pycache__/
+*.pyc
