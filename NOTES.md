@@ -87,17 +87,42 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 ## Criterios de filtrado
 - Fecha: publicadas el 24-11-2026, según el criterio anterior.
 - Importe: presupuesto base de licitación **sin IVA** < 70.000 €. Se guardan también con IVA y valor estimado.
-- Temática: CPV de familias TI **+** palabras clave en título/objeto.
+- Temática: CPV de familias TI **+** palabras clave en el objeto (`src/filter.py`):
+  - CPV informático: empieza por `72` (servicios de TI) o `48` (software).
+  - CPV relacionado: `302` (ordenadores), `503` (mantenimiento de equipos), `516` (instalación de equipos) o
+    `642` (telecomunicaciones). No basta por sí solo: solo manda la licitación a revisión.
+  - Palabras clave concretas, en castellano y catalán (software, programari, aplicación informática, aplicatiu,
+    página/portal/sitio/lloc web, sede electrónica, inteligencia artificial, IA en mayúsculas, chatbot, xatbot,
+    SaaS, ERP, plataforma digital/virtual/tecnológica, sistema de información…). Las palabras sueltas genéricas
+    ("programa", "desarrollo", "plataforma", "licencia", "digital") se descartaron porque en la exploración
+    salían en obras, maratones, alimentos o plataformas elevadoras.
+- **Alcance decidido por Álvaro:** las licencias y suscripciones de software comercial **entran**, con la
+  subcategoría `licencias_saas`. El hardware puro y las telecomunicaciones **se excluyen**. Los contratos mixtos
+  (equipos + software) y la ciberseguridad van a **dudosos**.
+- **Revisión manual:** las 32 candidatas con importe válido o no informado tienen una decisión escrita a mano
+  (incluir / dudoso / excluir, con subcategoría y motivo) en `data/out/revision_manual.csv`, que el filtro lee.
+- **Resultado:** 575 → 59 con alguna señal informática → **12 seleccionadas**, 4 dudosas y 43 excluidas
+  (27 por importe y 16 por revisión). Por debajo de 70.000 € no hay ningún desarrollo a medida: los contratos de
+  desarrollo o mantenimiento evolutivo del día superan todos el límite. Quedan 10 de licencias/SaaS, 1 de IA
+  (Reus) y 1 de web (ICUB).
+- Revisada y descartada (sin señal suficiente): 2026-02, Fundación Mobility Lab, 42.000 €. Es un servicio de
+  comunicación y difusión (CPV 79340000), no de software.
 - Casos frontera: lista aparte con el motivo. Ya detectados en el paso 1:
   - Sin IVA < 70.000 pero con IVA ≥ 70.000 (p. ej. Alcorcón 2026073_ASEs: 62.119,90 / 75.165,08 €).
   - Importe sin IVA = 0, es decir, no informado (p. ej. Navantia 5100076819, con valor estimado de 1.200.000 €).
     **Un 0 no cuenta como "< 70.000"**.
-  - Agregadas: el importe con IVA nunca viene en el feed. No se calcula; se pone "no disponible en el feed".
+  - Agregadas: el importe con IVA nunca viene en el feed. No se calcula; se pone "no disponible en el feed". Si
+    sin IVA × 1,21 ≥ 70.000, se añade el aviso "con IVA podría superar 70.000". El 1,21 solo decide si se
+    avisa; nunca se guarda como dato. Cuando el importe con IVA se ha leído a mano en la web, se guarda en
+    `revision_manual.csv` (`importe_con_iva_web`) y se etiqueta como tomado de la web.
 
 ## Verificado a mano
 | Paso | Licitación (expediente) | Qué se comparó | Resultado |
 |---|---|---|---|
 | 1 | CONTR 2026 0000320425 (Junta de Andalucía, Málaga; feed de agregadas) | Expediente, órgano, objeto, importe sin IVA, valor estimado, fecha de publicación, fin de plazo y procedimiento: XML frente a la página web | Todo coincide. El código de procedimiento 9 = "Abierto simplificado". La web muestra un importe con IVA de **7.517,04 €** que el feed no trae, y que **no** es 6.657,70 × 1,21 (8.055,82): el importe con IVA nunca se calcula, se toma de la fuente |
+| 3 | 2026-065 (Calvià 2000; placsp) | Seleccionada frente a la web: importes, objeto, plazo, ¿es SaaS? | Coincide. 60.450 € sin IVA / 73.144,50 € con IVA: el aviso de IVA ≥ 70.000 es correcto |
+| 3 | CONMIX-0310/2026 (Ajuntament de Reus; agregadas) | Lo mismo; ¿es de verdad IA o software? | Coincide. La web muestra un importe con IVA de 34.099,93 € que el feed no trae |
+| 3 | 006_26001719 (Institut de Cultura de Barcelona; agregadas) | Lo mismo; ¿es desarrollo web? | Coincide. La web muestra un importe con IVA de **70.124,10 €**, por encima de 70.000, y el filtro no avisaba (ver Errores) |
 | 2 | 2.26/30108.0216 (ADIF - Presidencia; placsp) | Fila del CSV `all_2026-11-24.csv` frente a la página de la PLACSP: expediente, órgano, objeto, importes, fecha de publicación, fin de plazo | Todo coincide |
 | 2 | X2026002034 (Ajuntament d'Hostalric; agregadas, contractaciopublica.cat) | Lo mismo, frente a la plataforma catalana | Todo coincide |
 | 2 | IBZ-132/2026 (Aena, Aeropuerto de Ibiza; placsp, elegida al azar) | Lo mismo, frente a la página de la PLACSP | Todo coincide |
@@ -110,6 +135,8 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 1 | La primera búsqueda de prueba (texto "DOC_CN" + texto "2026-11-24" en la entrada) devolvió una licitación publicada el 14-10 | El "2026-11-24" era la fecha del contrato (`TenderResult/Contract/IssueDate`), no la del anuncio | Leer el XML por su estructura (ElementTree) y no buscar texto suelto |
 | 1 | Con "algún `DOC_CN` con fecha 24-11" salían 339 licitaciones en agregadas, algunas con el plazo ya vencido antes del 24 | El anuncio de licitación se republica en el perfil cada vez que se modifica (p. ej. el exp. 5-2026 tiene 7 `DOC_CN`, del 25-10 al 25-11) | Usar la fecha **más antigua** de `DOC_CN` en el perfil: quedan 161 en agregadas, todas con el plazo posterior al 24-11 |
 | 2 | Al verificar el CSV, "ningún enlace funcionaba" y parecía que la web estaba en mantenimiento | Se estaba abriendo la columna B (`entry_id`), que tiene forma de URL pero es solo un identificador (§3.1.1); el enlace real estaba escondido en la columna S | Reordenar el CSV: `enlace` pasa a la columna C y el identificador se renombra a `id_feed` y va al final |
+| 3 | La licitación de Reus pide un "xatbot" y la lista de palabras clave no lo detectaba (entró solo por su CPV) | El término catalán de chatbot no estaba en la lista | Añadido `xatbot` a las palabras clave |
+| 3 | El ICUB (57.953,80 € sin IVA) pasó sin aviso, pero con IVA cuesta 70.124,10 € | El feed de agregadas no trae el importe con IVA, así que el aviso de IVA ≥ 70.000 no se podía calcular | Aviso preventivo cuando sin IVA × 1,21 ≥ 70.000, y columna `importe_con_iva_web` en la revisión manual con los valores leídos en la web |
 
 ## Limitaciones
 - El robots.txt de la PLACSP prohíbe el acceso automático, así que feeds y pliegos se descargan a mano. Esto

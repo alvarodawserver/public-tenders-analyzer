@@ -192,3 +192,101 @@ total: 575 rows -> data\out\all_2026-11-24.csv
 > especificación, calcula su fecha de publicación como el primer anuncio de licitación en el perfil del
 > contratante, se queda solo con las del 24 de noviembre y, si una licitación aparece varias veces, guarda la
 > versión más reciente. El resultado es un CSV con 575 licitaciones."
+
+---
+
+## Paso 3 — Qué hace `src/filter.py`
+
+### Qué es un CPV
+
+El **CPV** (*Common Procurement Vocabulary*) es un catálogo europeo de códigos de 8 cifras que clasifica *qué se
+compra*. Es jerárquico, como un árbol: cada cifra concreta un poco más.
+
+```
+72000000  Servicios de TI: consultoría, desarrollo de software, Internet y apoyo
+└─ 72200000  Servicios de programación de software y de consultoría
+   └─ 72210000  Servicios de programación de paquetes de software
+      └─ 72212000  Servicios de programación de software de aplicación
+```
+
+Por eso basta con mirar el **principio** del código: todo lo que empieza por `72` es un servicio informático, y
+lo que empieza por `48`, software.
+
+**Por qué el CPV no basta solo:** lo elige el órgano de contratación, y a veces se equivoca. En nuestros datos,
+"evaluación del proyecto de un barco" venía con el CPV de *ordenadores*, y una "plataforma de clubs de lectura
+virtuales" (software) venía con un CPV de *hardware*. Por eso se combinan **CPV + palabras clave + revisión a mano**.
+
+### Las dos etapas
+
+1. **Señales automáticas** (las calcula el script):
+   - `cpv_it`: los CPV que empiezan por `72` o `48`.
+   - `cpv_relacionado`: CPV vecinos (ordenadores, mantenimiento de equipos, telecomunicaciones). No bastan por sí
+     solos; solo mandan la licitación a revisión.
+   - `palabras_clave`: expresiones concretas encontradas en el objeto.
+   - `estado_importe`: `ok` (entre 0 y 70.000 € sin IVA), `supera_70k` o `no_informado` (0 o vacío).
+2. **Revisión manual**: cada candidata con importe `ok` o `no_informado` tiene una decisión escrita a mano en
+   `data/out/revision_manual.csv` (incluir / dudoso / excluir, con subcategoría y motivo). El script la lee y
+   reparte las licitaciones entre `selected.csv`, `borderline.csv` y `excluded.csv`. Si falta alguna decisión, la
+   lista como **pendiente**: nada entra ni sale sin que una persona lo haya decidido.
+
+¿Por qué no hacerlo todo automático? Porque eran solo 32 candidatas y el criterio tiene zonas grises (licencias,
+contratos mixtos). Una decisión escrita con su motivo se puede revisar y defender; una regla automática que acierta
+"casi siempre", no.
+
+### Expresiones regulares (`KEYWORDS`)
+
+Una **expresión regular** es un patrón para buscar texto. Algunos ejemplos del script:
+- `aplicaci[oó]n` → los corchetes significan "una de estas letras": encuentra "aplicación" y "aplicacion".
+- `(p[aá]gina|portal|sitio|lloc)s? web` → la barra `|` significa "o", y `s?` significa "con s o sin ella":
+  encuentra "página web", "portales web", "lloc web"…
+- `\bweb\b` → `\b` es un "borde de palabra": encuentra "web" suelta, pero no "webinar".
+- `re.IGNORECASE` → no distingue mayúsculas de minúsculas.
+- **"IA" va aparte y solo en mayúsculas** (`KEYWORD_IA`). Si no, encontraría las letras "ia" dentro de palabras
+  como "Andalucía" o "materia".
+
+Se descartaron palabras sueltas genéricas ("programa", "desarrollo", "plataforma", "licencia", "digital"): en la
+exploración aparecían en obras, maratones, alimentos y plataformas elevadoras.
+
+### Las funciones
+
+- **`parse_amount(text)`** convierte el importe de texto a número (`"62119.9"` → `62119.9`). Si está vacío o no es
+  un número, devuelve `None` en vez de dar error.
+- **`signals(row)`** calcula las tres señales automáticas de una licitación.
+- **`amount_status(row, review)`** clasifica el importe y añade **avisos** para el lector:
+  - "importe con IVA >= 70.000 (entra por el criterio sin IVA)".
+  - "importe con IVA no disponible en el feed" (siempre ocurre en agregadas).
+  - "con IVA general (21 %) podría superar 70.000": aviso preventivo cuando falta el importe con IVA y
+    sin IVA × 1,21 ≥ 70.000. **El 1,21 solo decide si se avisa; nunca se guarda como dato**, porque el IVA real
+    puede ser otro (en Málaga era un 12,9 %).
+  - Si el importe con IVA se leyó a mano en la web (`importe_con_iva_web` en la revisión), lo copia y lo etiqueta
+    como "tomado de la web".
+- **`load_review()`** lee `revision_manual.csv` y lo guarda en un diccionario cuya clave es el `id_feed`. Se usa el
+  `id_feed` y no el expediente porque dos órganos distintos pueden tener el mismo número de expediente (p. ej. "1/2026").
+- **`write_csv(path, rows, columns)`** escribe un CSV. `extrasaction="ignore"` significa "si la fila trae columnas
+  de más, ignóralas".
+- **`main()`** lo une todo: lee `all_<fecha>.csv`, calcula señales, aparta las que superan 70.000 €, aplica las
+  decisiones manuales y escribe los cuatro ficheros de salida. Una regla de seguridad: si una licitación con importe
+  **no informado** se marca como "incluir", el script la rebaja a "dudoso", porque no se puede afirmar que cuesta
+  menos de 70.000 € si el dato no está.
+
+### Lo que salió y lo que aprendimos
+
+```
+tenders read: 575; with some IT signal: 59
+selected: 12 | borderline: 4 | excluded: 43 | pending manual review: 0
+```
+
+- Por debajo de 70.000 € **no hay ningún desarrollo a medida**: todos los contratos de desarrollo o mantenimiento
+  evolutivo de ese día superan el límite. Quedan 10 de licencias/SaaS, 1 de IA (Reus: clasificación automática de
+  documentos + chatbot) y 1 de web (ICUB: oficina técnica de proyectos web).
+- **Dos errores encontrados al verificar:**
+  1. Reus pedía un "xatbot" (chatbot en catalán) y la lista de palabras clave no lo tenía. Se añadió.
+  2. El ICUB cuesta 57.953,80 € sin IVA pero **70.124,10 € con IVA**, y el filtro no avisaba porque el feed de
+     agregadas no trae ese dato. Se añadió el aviso preventivo y la columna `importe_con_iva_web`.
+
+### Frase resumen para el vídeo
+
+> "Para filtrar combiné tres cosas: los códigos CPV de informática, palabras clave concretas en castellano y
+> catalán, y una revisión manual de cada candidata con su motivo por escrito. El importe se filtra sin IVA por
+> debajo de 70.000 €, y los casos frontera llevan un aviso. De 575 licitaciones salieron 59 con alguna señal
+> informática y 12 seleccionadas: casi todas licencias o SaaS, una de IA y una de web."
