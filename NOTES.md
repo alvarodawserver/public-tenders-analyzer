@@ -98,6 +98,9 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | Paso | Licitación (expediente) | Qué se comparó | Resultado |
 |---|---|---|---|
 | 1 | CONTR 2026 0000320425 (Junta de Andalucía, Málaga; feed de agregadas) | Expediente, órgano, objeto, importe sin IVA, valor estimado, fecha de publicación, fin de plazo y procedimiento: XML frente a la página web | Todo coincide. El código de procedimiento 9 = "Abierto simplificado". La web muestra un importe con IVA de **7.517,04 €** que el feed no trae, y que **no** es 6.657,70 × 1,21 (8.055,82): el importe con IVA nunca se calcula, se toma de la fuente |
+| 2 | 2.26/30108.0216 (ADIF - Presidencia; placsp) | Fila del CSV `all_2026-11-24.csv` frente a la página de la PLACSP: expediente, órgano, objeto, importes, fecha de publicación, fin de plazo | Todo coincide |
+| 2 | X2026002034 (Ajuntament d'Hostalric; agregadas, contractaciopublica.cat) | Lo mismo, frente a la plataforma catalana | Todo coincide |
+| 2 | IBZ-132/2026 (Aena, Aeropuerto de Ibiza; placsp, elegida al azar) | Lo mismo, frente a la página de la PLACSP | Todo coincide |
 | 1 | 2026073_ASEs (Ayto. de Alcorcón; feed estatal) | Expediente, órgano, objeto, importes sin IVA / con IVA / valor estimado, procedimiento, fecha de publicación y fin de plazo: XML frente a la página de la PLACSP | Todo coincide |
 
 ## Errores encontrados y cómo se arreglaron
@@ -106,6 +109,7 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 1 | La especificación se contradice: el texto dice `cbc:NoticeTypeCode` y el ejemplo `cbc-place-ext:NoticeTypeCode` (§4.39); el ejemplo del PPT usa `AdditionalDocumentReference` (§4.9); un importe de ejemplo lleva coma decimal (§4.4) | Errores del propio documento | Se comprobó en una entrada real: `cbc-place-ext:NoticeTypeCode`, `cbc:IssueDate`, `TechnicalDocumentReference` y punto decimal |
 | 1 | La primera búsqueda de prueba (texto "DOC_CN" + texto "2026-11-24" en la entrada) devolvió una licitación publicada el 14-10 | El "2026-11-24" era la fecha del contrato (`TenderResult/Contract/IssueDate`), no la del anuncio | Leer el XML por su estructura (ElementTree) y no buscar texto suelto |
 | 1 | Con "algún `DOC_CN` con fecha 24-11" salían 339 licitaciones en agregadas, algunas con el plazo ya vencido antes del 24 | El anuncio de licitación se republica en el perfil cada vez que se modifica (p. ej. el exp. 5-2026 tiene 7 `DOC_CN`, del 25-10 al 25-11) | Usar la fecha **más antigua** de `DOC_CN` en el perfil: quedan 161 en agregadas, todas con el plazo posterior al 24-11 |
+| 2 | Al verificar el CSV, "ningún enlace funcionaba" y parecía que la web estaba en mantenimiento | Se estaba abriendo la columna B (`entry_id`), que tiene forma de URL pero es solo un identificador (§3.1.1); el enlace real estaba escondido en la columna S | Reordenar el CSV: `enlace` pasa a la columna C y el identificador se renombra a `id_feed` y va al final |
 
 ## Limitaciones
 - El robots.txt de la PLACSP prohíbe el acceso automático, así que feeds y pliegos se descargan a mano. Esto
