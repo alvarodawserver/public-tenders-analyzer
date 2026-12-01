@@ -1,0 +1,34 @@
+{
+  "expediente": "26/ANT/59252",
+  "organo": "Rectorado de la Universidad de Sevilla",
+  "titulo": "Suministro final de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) con cobertura de servicios de mantenimiento y soporte, necesaria para la docencia en la Universidad de Sevilla",
+  "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QbMA4HVOSVV9PLkba5eRog%3D%3D",
+  "categoria": "seleccionada",
+  "documentos": ["DOC…PCAP.pdf (cláusulas generales)", "DOC…ANEXOS PCAP.pdf (Anexo I de características, Anexo III de criterios)", "DOC…PPT.pdf (PPT)", "DOC_CD2026-000840086.pdf (anuncio)"],
+  "que_piden": {
+    "texto": "Renovación de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) para uso docente en varios centros de la Universidad de Sevilla, con un año de cobertura de mantenimiento y soporte: soporte técnico telefónico y actualizaciones automáticas de versión durante la vigencia. La licencia actual vence el 10-11-2026.",
+    "fuente": "PPT, pág. 1: \"El objeto del contrato es el suministro de licencia Signals Chemdraw University con cobertura de servicios de mantenimiento y soporte de un año, para uso con fines docentes\"; Anexo I, ap. 04, pág. 1"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "21.098,00 €", "fuente": "Anexo I PCAP, ap. 06 a), pág. 1: \"Importe neto: 21.098,00 €\""},
+    "importe_con_iva": {"valor": "25.528,58 € (IVA 4.430,58 €)", "fuente": "Anexo I PCAP, ap. 06 b) y c), pág. 1"},
+    "valor_estimado": {"valor": "21.098,00 €", "fuente": "Anexo I PCAP, ap. 05, pág. 1"},
+    "duracion": {"valor": "Entrega o puesta a disposición el 11-11-2026 (o en la formalización, si es posterior); vigencia hasta el 10-11-2027", "fuente": "Anexo I PCAP, ap. 12, pág. 1"},
+    "prorrogas": {"valor": "No procede", "fuente": "Anexo I PCAP, ap. 13, pág. 1: \"POSIBILIDAD DE PRÓRROGA - No procede\""},
+    "forma_pago": {"valor": "Facturación anual anticipada a partir del 1-1-2027, con factura electrónica presentada en FACe (códigos DIR3 del Anexo I). Precio a tanto alzado. No se contemplan modificaciones.", "fuente": "Anexo I PCAP, ap. 16, 07, 15 y 20, págs. 1-2: \"Facturación anual anticipada a partir del 1 de enero de 2027\""}
+  },
+  "baremo": {
+    "total_puntos": "100 (solo precio; no hay criterios de juicio de valor)",
+    "criterios": [
+      {"criterio": "Valoración económica del precio", "puntos": "100", "como": "Fórmula proporcional a la oferta más baja"}
+    ],
+    "formula_precio": {"texto": "Puntos = Puntuación máxima × Oferta más baja / Oferta del licitador.", "fuente": "Anexo III (criterios de adjudicación), pág. 5"},
+    "baja_anormal": {"texto": "Se consideran desproporcionadas o anormales, en principio, las ofertas que estén en los supuestos del artículo 85 del RD 1098/2001 (RGLCAP).", "fuente": "Anexo III, pág. 5: \"los supuestos establecidos en el artículo 85 del Real Decreto 1098/2001\""}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Dentro del plazo señalado en el anuncio (el pliego no fija una regla propia).", "fuente": "Anexo PCAP, documentación licitadores, pág. 4: \"se presentarán, dentro del plazo señalado en el anuncio\""},
+    "fecha_hora": {"valor": "10-12-2026, 18:00", "fuente": "Anuncio de licitación (DOC_CD2026-000840086.pdf, pág. 2): \"Plazo de Presentación de Oferta. Hasta el 10/12/2026 a las 18:00\"", "comprobacion": "El pliego remite al anuncio, así que no hay regla con la que contrastarlo."},
+    "lugar": {"texto": "Exclusivamente de forma electrónica, con la Herramienta de Preparación y Presentación de Ofertas de la Plataforma de Contratación del Sector Público.", "fuente": "Anexo PCAP, pág. 4: \"exclusivamente de forma electrónica a través de la Herramienta de Preparación y Presentación de ofertas que la Plataforma de Contratación del Sector Público pone a disposición\""}
+  },
+  "notas": ["El Anexo I con las características del contrato es un PDF aparte que solo aparece al abrir la publicación del pliego en la PLACSP (vista Html)."]
+}

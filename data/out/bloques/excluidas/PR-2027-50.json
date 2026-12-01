@@ -1,0 +1,36 @@
+{
+  "expediente": "PR-2027-50",
+  "organo": "Departament de la Presidència (Generalitat de Catalunya)",
+  "titulo": "Servicio de trabajos técnicos de gestión documental especializado para anonimizar datos personales de documentos que se han de publicar en el Portal de la Transparencia de la Generalitat de Catalunya",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+  "categoria": "excluida",
+  "documentos": ["50_PCAP_S.pdf (cuadro de características + PCAP)", "50_PPT_S.pdf (PPT)", "Informació de la publicació (ficha de la plataforma)"],
+  "que_piden": {
+    "texto": "Anonimizar los datos personales e identificativos (nombres, DNI, direcciones, firmas, CSV, códigos QR…) de las resoluciones y comunicaciones sustitutivas de solicitudes de acceso a la información pública (SAIP) de toda la Generalitat antes de publicarlas en el Portal de la Transparencia, garantizando su accesibilidad digital. Volumen estimado para 2027: 6.715 SAIP. Es un trabajo de revisión manual (unos 10 minutos por documento) que complementa la herramienta corporativa GD.Anonimitzador.",
+    "fuente": "PCAP, cuadro de características A1, pág. 1: \"servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals i/o identificatives de documents\"; PPT ap. 1 y 3.1-3.2, págs. 1-2"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "14.235,80 € (presupuesto estimado por precios unitarios: máx. 2,12 € sin IVA por documento anonimizado; sin volumen mínimo garantizado)", "fuente": "PCAP, cuadro B2 y B3, pág. 2: \"Pressupost de licitació 14.235,80\" / \"El preu unitari màxim de referència és de 2,12 € IVA exclòs per unitat\""},
+    "importe_con_iva": {"valor": "17.225,32 € (IVA 21 %: 2.989,52 €)", "fuente": "PCAP, cuadro B2, pág. 2"},
+    "valor_estimado": {"valor": "51.248,88 € (incluye dos prórrogas y un 20 % de modificación por año)", "fuente": "PCAP, cuadro B1, pág. 1"},
+    "duracion": {"valor": "Del 1-1-2027 (o desde la aceptación de la adjudicación, si es posterior) hasta el 31-12-2027 como máximo", "fuente": "PCAP, cuadro D, pág. 2"},
+    "prorrogas": {"valor": "Sí: prórrogas como máximo anuales, hasta el 31-12-2029 en total; preaviso de 2 meses", "fuente": "PCAP, cuadro D1, pág. 2: \"el període total amb la pròrroga o pròrrogues incloses serà fins el 31 de desembre de 2029\""},
+    "forma_pago": {"valor": "Factura mensual tras la conformidad y aceptación del servicio, en formato electrónico (e.FACT o FACe); pago en un máximo de 30 días naturales. Sin revisión de precios.", "fuente": "PPT ap. 5, pág. 5: \"factura mensual\"; PCAP cuadro Q, pág. 7, y cláusula 17.2, pág. 23; cuadro O4"}
+  },
+  "baremo": {
+    "total_puntos": "100 (todos automáticos: 50 precio + 50 otros)",
+    "criterios": [
+      {"criterio": "Oferta económica (precio unitario por documento)", "puntos": "50", "como": "Fórmula de la Directriu 1/2020 (abajo)"},
+      {"criterio": "Reducción del plazo de entrega del documento anonimizado (máx. PPT: 10 días)", "puntos": "30", "como": "5 días o menos: 30 p; 6 días: 20; 7: 15; 8: 10; 9: 5; 10: 0"},
+      {"criterio": "Capacidad de respuesta ante incidencias (tiempo máximo de corrección de errores)", "puntos": "20", "como": "≤ 24 h: 20 p; ≤ 48 h: 15; ≤ 72 h: 10; ≤ 96 h: 5; más de 96 h: 0"}
+    ],
+    "formula_precio": {"texto": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × Pc, donde Pv = puntuación de la oferta, Pc = puntos del criterio económico (50), Ov = precio unitario a valorar, Om = mejor precio unitario, IL = precio unitario máximo y VP = valor de ponderación (1). Es la fórmula de la Directriu 1/2020 de la Direcció General de Contractació Pública; el texto extraído del PDF aplanó la fracción.", "fuente": "PCAP, cuadro H1, pág. 4"},
+    "baja_anormal": {"texto": "Art. 149 LCSP y art. 85 RGLCAP, con parámetros propios que combinan precio y puntos no económicos. 3 o más licitadores: anormal si los puntos no económicos superan la media más la desviación media y, a la vez, el precio es más de un 20 % inferior a la media (excluyendo ofertas más de 15 puntos por encima). 2 licitadores: precio más de un 20 % inferior al otro y puntos no económicos más de un 20 % superiores. 1 licitador: oferta un 35 % inferior al precio unitario máximo. Audiencia mínima de 5 días naturales.", "fuente": "PCAP, cuadro H2, pág. 5"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Procedimiento abierto simplificado abreviado con licitación telemática; el cuadro de características no fija una fecha concreta.", "fuente": "PCAP, cuadro E y E2, pág. 3"},
+    "fecha_hora": {"valor": "09-12-2026, 14:00", "fuente": "Ficha de la publicación (Plataforma de Serveis de Contractació Pública): \"Termini de presentació d'ofertes: 09/12/2026 14:00:00\"; coincide con el feed", "comprobacion": "Desde el 25-11 son 10 días hábiles (sin fines de semana ni el 8-12): coincide con el mínimo del procedimiento abreviado."},
+    "lugar": {"texto": "Por medios electrónicos, con la herramienta Sobre Digital de la Plataforma de Serveis de Contractació Pública de la Generalitat.", "fuente": "PCAP, pág. 12 (\"La presentació d'ofertes… es realitza utilitzant mitjans electrònics\") y págs. 14-15 (Sobre Digital)"}
+  },
+  "notas": ["Dudosa porque, aunque usa un CPV de TI (72512000), el PPT confirma que es trabajo manual de revisión documental (unos 10 minutos por documento) apoyado en una herramienta corporativa ya existente; no es desarrollo de software.", "No se permite la subcontratación (cuadro K)."]
+}

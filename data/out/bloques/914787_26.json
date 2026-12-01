@@ -1,0 +1,34 @@
+{
+  "expediente": "914787/26",
+  "organo": "Àrea Metropolitana de Barcelona (AMB)",
+  "titulo": "Contrato administrativo de suministro de la suscripción de licencias del software BIMcollab",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/570d7a9a-2ec6-4a26-89d0-4990beadccff/300948704",
+  "categoria": "seleccionada",
+  "documentos": ["914787-26 plec administratiu.pdf (PCAP)", "914787-26 plec tècnic.pdf (PPT)", "Informació de la publicació (ficha de la plataforma)"],
+  "que_piden": {
+    "texto": "Suministro durante 3 años de las suscripciones de BIMcollab Zoom Pro (2 licencias flotantes) y BIMcollab Nexus Premium Plan (50 usuarios), herramientas que usan los técnicos BIM de la AMB para detectar colisiones y gestionar incidencias de modelos BIM (formato BCF) y colaborar entre los agentes de cada proyecto.",
+    "fuente": "PPT ap. 2-3, págs. 1-2: \"subministrament de les subscripcions de llicències dels programaris BIMcollab Zoom Pro (2 llicències concurrents o flotants) i BIMcollab Nexus Premium Plan (50 usuaris)\""
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "32.793,00 €", "fuente": "PCAP cláusula 5.4, pág. 6: \"32.793,00 euros + 6.886,53 euros (21 % de l'IVA)\""},
+    "importe_con_iva": {"valor": "39.679,53 € (IVA 6.886,53 €)", "fuente": "PCAP cláusula 5.4, pág. 6: \"= 39.679,53 euros\""},
+    "valor_estimado": {"valor": "32.793,00 €", "fuente": "PCAP cláusula 5.3, pág. 6"},
+    "duracion": {"valor": "3 años (anualidades con IVA de 13.226,51 € en 2027, 2028 y 2029)", "fuente": "PCAP cláusula 8, pág. 7, y cláusula 7, pág. 6; PPT ap. 4, pág. 2 (36 meses)"},
+    "prorrogas": {"valor": "No", "fuente": "PCAP cláusula 8, pág. 7: \"El contracte no preveu cap pròrroga\""},
+    "forma_pago": {"valor": "Una factura por cada una de las tres anualidades, conformada por el responsable del contrato tras verificar el suministro de las licencias y presentada en el registro de la AMB (factura electrónica) en un máximo de 2 días naturales desde la entrega. Sin revisión de precios.", "fuente": "PCAP cláusula 23.1-23.2, pág. 17: \"una factura per a cadascuna de les tres anualitats contractades\"; cláusula 6, pág. 6"}
+  },
+  "baremo": {
+    "total_puntos": "100 (solo precio)",
+    "criterios": [
+      {"criterio": "Importe total (IVA excluido) de las suscripciones BIMcollab", "puntos": "100", "como": "Proporcional entre la oferta más baja (100 p) y el importe de referencia (0 p); por encima del importe de referencia, exclusión"}
+    ],
+    "formula_precio": {"texto": "Criterio de proporcionalidad: la oferta con el importe total mínimo obtiene 100 puntos, una oferta igual al importe de referencia obtiene 0 y la que lo supere queda excluida. La expresión de la fórmula está como imagen en el PDF y no se pudo extraer como texto (pendiente de comprobar en el PDF).", "fuente": "PCAP cláusula 10, págs. 7-8"},
+    "baja_anormal": {"texto": "Según los parámetros del artículo 85 del RGLCAP (art. 149 LCSP).", "fuente": "PCAP cláusula 10, pág. 8: \"d'acord amb els paràmetres establerts a l'art. 85 del RGLCAP\""}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "En la forma, el plazo y el lugar indicados en el anuncio de licitación (el pliego no fija una regla propia).", "fuente": "PCAP cláusula 11.6, pág. 9: \"Les propostes s'han de presentar en la forma, el termini i al lloc indicats a l'anunci de licitació\""},
+    "fecha_hora": {"valor": "09-12-2026, 14:00", "fuente": "Ficha de la publicación en la Plataforma de Serveis de Contractació Pública: \"Termini de presentació d'ofertes: 09/12/2026 14:00:00\"; coincide con el feed", "comprobacion": "El pliego remite al anuncio, así que no hay regla con la que contrastarlo."},
+    "lugar": {"texto": "Electrónicamente, en un único archivo digital, con la herramienta de presentación telemática de la Plataforma de Serveis de Contractació Pública (perfil del contratante de la AMB).", "fuente": "PCAP cláusula 11.6, pág. 9"}
+  },
+  "notas": ["El PPT lleva en la cabecera \"Exp. 914778/2026\", que es el número de otra licitación de la AMB (82 portátiles); su contenido sí es de BIMcollab.", "El PPT dice que el mantenimiento actual tenía validez \"fins el mes d'octubre de 2024\", una fecha que no encaja con un contrato que empieza en 2027 (probablemente texto copiado de una licitación anterior).", "La fórmula del precio es una imagen en el PDF."]
+}

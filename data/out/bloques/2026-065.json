@@ -1,0 +1,39 @@
+{
+  "expediente": "2026-065",
+  "organo": "Gerencia Calvià 2000, S.A.",
+  "titulo": "Contrato mixto de suministro en modalidad SaaS de la aplicación de gestión de recursos humanos y nóminas A3INNUVA y servicio de mantenimiento",
+  "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OBl0NRQx0YEmMOlAXxDEjw%3D%3D",
+  "categoria": "seleccionada",
+  "documentos": ["DOC…2026-065-PCAP.pdf (PCAP con cuadro de características y de criterios)", "DOC…2026-065---PPT.pdf (PPT)", "DOC_CD2026-000843680.pdf (anuncio de licitación)"],
+  "que_piden": {
+    "texto": "Suscripción SaaS de la aplicación de nóminas y recursos humanos A3INNUVA (Wolters Kluwer) para sustituir la actual A3EQUIPO, cuyo soporte termina, con las mismas prestaciones; incluye la migración y puesta en marcha (máximo 30 días naturales) y el servicio anual de soporte y mantenimiento de la solución y de todos sus módulos, con disponibilidad mensual exigida del 99,9 %. Se exige ser Partner Gold de Wolters Kluwer para A3INNUVA.",
+    "fuente": "PCAP, descripción del contrato, pág. 1 (objeto y necesidades) y F.5, pág. 6; PPT ap. 1, 3.3 y 7, págs. 1-5"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "60.450,00 €", "fuente": "PCAP, cuadro de características A, pág. 2: \"Presupuesto máximo / indicativo para la duración inicial (IVA excluido)\" 60.450,00 €"},
+    "importe_con_iva": {"valor": "73.144,50 € (IVA 12.694,50 €)", "fuente": "PCAP A, pág. 2: \"IVA: 12.694,50 € … Total: 73.144,50\""},
+    "valor_estimado": {"valor": "60.450,00 € (contrato inicial de 3 años)", "fuente": "PCAP A.5, pág. 3"},
+    "duracion": {"valor": "3 años desde la formalización (migración y puesta en marcha en un máximo de 30 días naturales). Anualidades sin IVA: 2027 22.150 €, 2028 19.150 €, 2029 19.150 €.", "fuente": "PCAP D, pág. 3 y B.1, pág. 3; PPT ap. 7, pág. 5"},
+    "prorrogas": {"valor": "No se admiten", "fuente": "PCAP D, pág. 4: \"Admisión de prórroga del contrato ☐SI ☒NO\""},
+    "forma_pago": {"valor": "Factura mensual (a facturas@calvia2000.es); Calvià 2000 aprueba la conformidad en 30 días desde la entrega y paga en los 30 días siguientes a la aprobación. Sin revisión de precios.", "fuente": "PCAP O, pág. 8: \"El contratista deberá presentar la factura mensualmente\"; PCAP G, pág. 6"}
+  },
+  "baremo": {
+    "total_puntos": "100 (80 precio + 20 juicio de valor)",
+    "criterios": [
+      {"criterio": "Valoración económica (precio)", "puntos": "80", "como": "Fórmula proporcional: (OfM / OfP) × 80"},
+      {"criterio": "Demostración práctica: conocimiento funcional de la aplicación (incluye uso de herramientas de IA para consultas)", "puntos": "4", "como": "Juicio de valor por niveles: Excelente 100 %, Buena 75 %, Suficiente 50 %, Insuficiente 25 %, No realizada 0 %"},
+      {"criterio": "Demostración práctica: diagnóstico y resolución de incidencias", "puntos": "5", "como": "Juicio de valor sobre la metodología (origen, comprobaciones, consecuencias, solución y verificación)"},
+      {"criterio": "Demostración práctica: conocimiento de normativa laboral, fiscal y de Seguridad Social en nóminas", "puntos": "3", "como": "Juicio de valor por niveles (100/75/50/25/0 %)"},
+      {"criterio": "Demostración práctica: organización del soporte, priorización y escalado de incidencias", "puntos": "5", "como": "Juicio de valor sobre la metodología desde la recepción hasta el cierre"},
+      {"criterio": "Demostración práctica: comunicación y atención al usuario", "puntos": "3", "como": "Juicio de valor por niveles (100/75/50/25/0 %)"}
+    ],
+    "formula_precio": {"texto": "Puntos = (OfM / OfP) × PUN, donde OfM = importe de la oferta menor válida, OfP = importe de la oferta del licitador y PUN = 80 puntos.", "fuente": "PCAP, cuadro de criterios B.1, pág. 12"},
+    "baja_anormal": {"texto": "\"Los indicados reglamentariamente\": el pliego no fija parámetros propios y remite a la norma reglamentaria (los umbrales del art. 85 del RGLCAP, RD 1098/2001).", "fuente": "PCAP K, pág. 7"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "15 días naturales desde el día siguiente a la publicación en el perfil del contratante (no sujeto a regulación armonizada); hora límite 23:59.", "fuente": "PCAP I, págs. 6-7: \"15 días naturales a contar desde el día siguiente en que aparezca publicado en el perfil del contratante\" / \"Hora límite: 23:59 h\""},
+    "fecha_hora": {"valor": "09-12-2026, 23:59", "fuente": "Anuncio de licitación (DOC_CD2026-000843680.pdf, pág. 2): \"Plazo de Presentación de Oferta. Hasta el 09/12/2026 a las 23:59\"", "comprobacion": "Publicada el 24-11-2026; 15 días naturales desde el 25-11 = 9-12-2026. Coincide."},
+    "lugar": {"texto": "Licitación electrónica, mediante la herramienta de presentación electrónica de ofertas de la Plataforma de Contratación del Sector Público (perfil del contratante de Calvià 2000).", "fuente": "PCAP I, pág. 6 (\"☒Licitación electrónica\") y A.2, pág. 2; anuncio, pág. 1 (perfil del contratante en la PLACSP)"}
+  },
+  "notas": ["Contrato no dividido en lotes (PCAP C, pág. 3).", "El importe con IVA (73.144,50 €) supera 70.000 €; entra por el criterio sin IVA."]
+}

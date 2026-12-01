@@ -31,6 +31,17 @@ actualización, sin desnaturalizar la información.
 - **Decisión:** todas las descargas se hacen **a mano, desde el navegador** (una persona no es un robot). Los scripts
   solo procesan ficheros locales en `data/raw/`. Así se cumple el robots.txt al pie de la letra.
 
+### robots.txt de las plataformas autonómicas (01-12, paso 4)
+| Plataforma | robots.txt | Licitaciones seleccionadas o dudosas |
+|---|---|---|
+| contractaciopublica.cat | `Allow: /`, `Crawl-delay: 1`, `Visit-time: 18:00-07:00`, `Request-rate: 60/1m` | 6 |
+| contratosdegalicia.gal | `disallow: /` salvo portada, inicio, preguntas, suscripción e instrucciones | 1 |
+| contratacion.euskadi.eus | cientos de `Disallow`, entre ellos las páginas de anuncio (`/*expjaso…/*`) | 2 |
+| contrataciondelestado.es (PLACSP) | `Disallow: /` | 7 |
+
+**Decisión:** solo Cataluña permite el acceso automático, y con horario. Para 16 licitaciones no compensa escribir un
+descargador, así que **todos los pliegos se descargan a mano** desde el navegador, con la misma regla para todas.
+
 ## Estructura del feed (especificación v. 17/09/2024, 250 págs.)
 - Cada `<entry>` es **una versión** de un expediente. Todas las versiones del mismo expediente comparten `<id>`, y
   solo vale la que tiene el `<updated>` más reciente (§3.3.2, pág. 22).
@@ -105,9 +116,10 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
   respuesta al reto, pero sigue siendo una oportunidad de trabajo. Los CPV de los lotes también cuentan como señal.
 - **Revisión manual:** las 32 candidatas con importe válido o no informado tienen una decisión escrita a mano
   (incluir / dudoso / excluir, con subcategoría y motivo) en `data/out/revision_manual.csv`, que el filtro lee.
-- **Resultado (actualizado en el paso 3b, con los lotes):** 575 → 60 con alguna señal informática →
-  **12 seleccionadas**, 4 dudosas y 44 excluidas (27 por importe y 17 por revisión). La candidata nueva es
-  P4103400J-2026/000463-PCA, que entra por los CPV de sus lotes y se excluye a mano. Por debajo de 70.000 € no hay ningún desarrollo a medida: los contratos de
+- **Resultado (actualizado en el paso 5, tras leer los pliegos):** 575 → 60 con alguna señal informática →
+  **12 seleccionadas**, 3 dudosas y 45 excluidas (27 por importe y 18 por revisión). En el paso 3b entró como
+  candidata nueva P4103400J-2026/000463-PCA (por los CPV de sus lotes) y se excluyó a mano. En el paso 5, PR-2027-50
+  pasó de dudosa a excluida al leer su PPT. Por debajo de 70.000 € no hay ningún desarrollo a medida: los contratos de
   desarrollo o mantenimiento evolutivo del día superan todos el límite. Quedan 10 de licencias/SaaS, 1 de IA
   (Reus) y 1 de web (ICUB).
 - Revisada y descartada (sin señal suficiente): 2026-02, Fundación Mobility Lab, 42.000 €. Es un servicio de
@@ -140,6 +152,11 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 3b | 172/2026/148 (Ayto. de Paterna, firewall; placsp) | Excluida por importe: ¿el importe usado es el presupuesto base sin IVA y no el valor estimado? | Coincide: presupuesto base sin IVA de 87.920,64 € (> 70.000). Exclusión correcta |
 | 3b | EJIE-2026-154 (EJIE, Gobierno Vasco, suscripciones Microsoft; agregadas) | Lo mismo, en la plataforma de Euskadi | Coincide: 133.391,40 € sin IVA. La web muestra un importe con IVA de unos 160.000 € (el feed no lo trae). Exclusión correcta |
 | 3b | 2026/22706/034 (AEMPS, BIFAP; placsp, 2 lotes) | Lo mismo, y los importes de los lotes frente a la columna nueva `importes_lotes` | Coincide: 1.302.336 € sin IVA (no el valor estimado de 2.604.672 €); lote 1 de 280.225 € y lote 2 de 1.022.112 €, como el feed. Los dos lotes > 70.000: exclusión correcta |
+| 5 | 300/2026/00590 (Ayto. de Madrid, clubs de lectura) | Fórmula del precio, que en el PDF es una imagen y pypdf no extrae | Álvaro la leyó en el PCAP, pág. 41: Y = M × X / K, la misma que se había deducido de la descripción |
+| 5 | 310/26 (Ayto. de Santander, DocuWare) | Ficha frente al cuadro de características y la página de la licitación (fecha de cierre 10-12-2026, 23:59) | Coincide |
+| 5 | 2026-065 (Calvià 2000, A3INNUVA) | Baremo de la ficha frente al PCAP, pág. 12 | Coincide: 80 puntos de valoración económica y 20 de criterios sujetos a juicio de valor |
+| 5 | 006_26001719 (ICUB) | Fórmula del precio, que en el PDF es una imagen | Álvaro la leyó en el PCAP, pág. 21: Puntuación = ((precio unitario máx. − precio ofertado) / (precio unitario máx. − mejor precio ofertado)) × puntos máx. |
+| 5 | 8004330008-2026-0011604 (Diputació de Tarragona) | Fórmula del precio reconstruida (el texto extraído aplanó la fracción) | Correcta: Pv = [1 − ((Ov − Om)/IL) × (1/VP)] × P, la de la Directriu 1/2020 |
 | 2 | 2.26/30108.0216 (ADIF - Presidencia; placsp) | Fila del CSV `all_2026-11-24.csv` frente a la página de la PLACSP: expediente, órgano, objeto, importes, fecha de publicación, fin de plazo | Todo coincide |
 | 2 | X2026002034 (Ajuntament d'Hostalric; agregadas, contractaciopublica.cat) | Lo mismo, frente a la plataforma catalana | Todo coincide |
 | 2 | IBZ-132/2026 (Aena, Aeropuerto de Ibiza; placsp, elegida al azar) | Lo mismo, frente a la página de la PLACSP | Todo coincide |
@@ -154,6 +171,10 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 2 | Al verificar el CSV, "ningún enlace funcionaba" y parecía que la web estaba en mantenimiento | Se estaba abriendo la columna B (`entry_id`), que tiene forma de URL pero es solo un identificador (§3.1.1); el enlace real estaba escondido en la columna S | Reordenar el CSV: `enlace` pasa a la columna C y el identificador se renombra a `id_feed` y va al final |
 | 3 | La licitación de Reus pide un "xatbot" y la lista de palabras clave no lo detectaba (entró solo por su CPV) | El término catalán de chatbot no estaba en la lista | Añadido `xatbot` a las palabras clave |
 | 3 | El ICUB (57.953,80 € sin IVA) pasó sin aviso, pero con IVA cuesta 70.124,10 € | El feed de agregadas no trae el importe con IVA, así que el aviso de IVA ≥ 70.000 no se podía calcular | Aviso preventivo cuando sin IVA × 1,21 ≥ 70.000, y columna `importe_con_iva_web` en la revisión manual con los valores leídos en la web |
+| 3b | En el feed de agregadas, PcPG/2026/829652 (AMTEGA, Galicia) trae 29.040 € como importe **sin** IVA, pero su resolución de aprobación (FAE829652_1.pdf) dice "Orzamento base de licitación (con IVE): 29.040,00 €" y "Valor estimado (sen IVE): 24.000,00 €" | La plataforma gallega parece enviar en `TaxExclusiveAmount` el importe **con** IVA (24.000 × 1,21 = 29.040) | No cambia la selección: con o sin IVA está por debajo de 70.000. Las otras dos gallegas candidatas (829642 y 829643) superan 70.000 incluso quitando el IVA. En el resultado se usa el importe del pliego, no el del feed |
+| 5 | Algunas fórmulas de precio no aparecen en el texto extraído (Madrid 300/2026/00590, ICUB 006_26001719, AMB 914787/26) o salen desordenadas (Tarragona, Presidència) | En esos PDF la fórmula es una imagen, o una fracción que pypdf aplana en una sola línea | Revisión a mano en el PDF. Madrid, ICUB y Tarragona ya están comprobadas; la de la AMB sigue pendiente y su ficha lo indica |
+| 5 | PR-2027-50 (Presidència) estaba entre las dudosas | En el paso 3 solo se había leído el objeto; el PPT aclara que es revisión manual de documentos (unos 10 min por documento) con una herramienta corporativa ya existente | Álvaro la pasa a **excluida** en `revision_manual.csv`. Su ficha se guarda en `data/out/bloques/excluidas/` como justificación |
+| 4 | El PPT de 914787/26 (BIMcollab, AMB) lleva en la cabecera "Exp. 914778/2026", que es el número de otra licitación del mismo día (82 portátiles) | Error de copia del propio órgano en el documento | El contenido del PPT sí es de BIMcollab, así que es el documento correcto. Se anota para no confundirse |
 
 ## Contraste con el buscador oficial de la PLACSP (01-12, a mano en el navegador)
 - Búsqueda: CPV 72000000 y 48000000, fecha de publicación del 24/11/2026 al 24/11/2026.

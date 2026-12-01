@@ -379,3 +379,111 @@ excluidas, las invisibles y el buscador oficial.
 > una licitación tenía su CPV de software escondido dentro de un lote. Lo arreglé. Luego eché una red mucho más
 > amplia sobre las 250 descartadas baratas, y todo era ruido. Por último comparé con el buscador oficial: sin filtrar
 > salen 213 porque cuenta cualquier anuncio de ese día; filtrando por 'Publicada' salen 46, y las expliqué una a una."
+
+---
+
+## Paso 4 — Conseguir los pliegos: `src/list_documents.py`
+
+### Qué problema resuelve
+Para rellenar los 4 bloques hacen falta los **pliegos**: el PCAP (las reglas administrativas: dinero, baremo, plazos)
+y el PPT (lo técnico: qué hay que hacer). El robots.txt de la PLACSP, de Galicia y de Euskadi prohíbe que un programa
+los descargue, así que **los bajamos a mano**. El script no descarga nada: prepara la "lista de la compra".
+
+### Qué hace, paso a paso
+1. Lee `selected.csv` y `borderline.csv` (las 12 seleccionadas + las 4 dudosas).
+2. Para cada licitación escribe en `data/out/pliegos_a_descargar.md`: órgano, objeto, importe, plataforma, página
+   de la licitación y los enlaces al PCAP y al PPT que trae el feed. Si el feed no trae enlace (Galicia), pone
+   "buscarlo en la página de la licitación". Cada documento tiene una casilla `[ ]` para marcarla al guardarlo.
+3. Crea la carpeta vacía `data/raw/docs/<expediente>/` de cada licitación. Como un número de expediente lleva `/` y
+   espacios, que no valen en un nombre de carpeta, la función `folder_name()` los cambia por `_`
+   (`CONMIX-0310/2026` → `CONMIX-0310_2026`).
+
+### Funciones
+- **`folder_name(expediente)`**: convierte el expediente en un nombre de carpeta válido con una expresión regular:
+  todo lo que no sea letra, número, punto o guion pasa a ser `_`.
+- **`platform(url)`**: saca el dominio de un enlace (`contractaciopublica.cat`…) para saber en qué web están los
+  documentos.
+- **`entry(n, row, label)`**: escribe el bloque Markdown de una licitación y crea su carpeta.
+- **`main()`**: recorre las seleccionadas y las dudosas y guarda el fichero.
+
+### Lo que aprendimos descargando
+- **El robots.txt de cada plataforma es distinto:** Cataluña permite programas (con horario), Galicia y Euskadi no.
+  Para 16 licitaciones, todo a mano y con la misma regla.
+- **"PCAP + PPT" no siempre basta.** En la PLACSP, algunos órganos ponen los datos clave en un anexo aparte (el
+  "Anexo I de características" de Sevilla, el "Cuadro de características" de Santander). Esos anexos **no salen en
+  la tabla de documentos**: hay que abrir la publicación del pliego en su vista **Html**. Lo detectamos comparando
+  los documentos que lista cada anuncio (`DOC_CD…pdf`) con los que teníamos.
+- **En Galicia** el PCAP se llama "Cláusulas administrativas" y se publica en gallego y en castellano.
+- **El feed se puede equivocar:** en Galicia trae como importe *sin* IVA lo que el pliego dice que es *con* IVA.
+  Por eso los importes del resultado salen del pliego.
+
+---
+
+## Paso 5a — Sacar el texto de los PDF: `src/extract_text.py`
+
+### Qué problema resuelve
+Un PDF no es texto plano: es un documento "dibujado". Para poder buscar en él ("¿dónde pone la fórmula del
+precio?") hay que sacar su texto. Lo hace la librería **pypdf**.
+
+### Qué hace, paso a paso
+1. Recorre todos los PDF de `data/raw/docs/<expediente>/`.
+2. De cada página saca el texto (`page.extract_text()`) y lo limpia un poco.
+3. Lo guarda en `data/raw/text/<expediente>/<mismo nombre>.txt` con **una marca antes de cada página**:
+   `=== página 12 ===`. Así cada dato que saquemos se puede citar con su página y comprobarlo en el PDF en segundos.
+4. **Caché:** si un PDF ya tiene su `.txt`, se lo salta (salvo con `--force`). Cuando descargamos los dos anexos
+   que faltaban, solo extrajo esos 2 y se saltó los 51 anteriores.
+5. **Avisos:** si un PDF está roto, lo apunta y sigue con los demás. Si tiene menos de 200 caracteres por página de
+   media, avisa de que probablemente es un **escaneado** (una foto del papel), que pypdf no puede leer. No hubo
+   ninguno.
+
+### Funciones
+- **`clean(text)`**: junta los espacios repetidos y las líneas en blanco de más, pero mantiene los saltos de línea
+  (ayudan a leer las tablas del baremo).
+- **`extract(pdf_path)`**: abre el PDF con `PdfReader`, recorre sus páginas y devuelve el texto con las marcas de
+  página, el número de páginas y el número de caracteres.
+- **`main()`**: recorre los PDF, aplica la caché, escribe los `.txt` y muestra el resumen y los problemas.
+
+### Limitaciones que hay que conocer
+- **Las imágenes no se leen.** En el pliego de Madrid la fórmula del precio es una imagen: el texto extraído solo
+  trae la leyenda de las variables. En esos casos hay que mirar el PDF.
+- **Nombres de fichero con acentos:** algún PDF catalán se guardó con la "è" estropeada (`t�cnic`). El contenido se
+  lee bien; es el problema de codificación de Windows del que avisaba CLAUDE.md.
+
+---
+
+## Paso 5b — Rellenar los 4 bloques: las fichas JSON de `data/out/bloques/`
+
+### Cómo se hace
+No es un script: Claude lee los textos de cada licitación en la conversación (sin API de pago) y escribe una ficha.
+Para no leer 100 páginas enteras, primero **busca palabras clave** ("presupuesto base", "prórroga", "fórmula",
+"anormal", "plazo de presentación"…) con un buscador auxiliar que dice en qué página aparece cada resultado, y luego
+lee solo esas partes.
+
+### Por qué JSON
+Un **JSON** es un fichero de texto con datos ordenados en campos (`"importe_sin_iva": {...}`). Lo puede leer una
+persona y también un programa. Así, el último script (el que genera el resultado final) solo tiene que leer las 16
+fichas y maquetarlas en el Excel/CSV y en el PDF, sin copiar nada a mano.
+
+### Qué lleva cada ficha
+- **Datos básicos:** expediente, órgano, título, enlace y categoría (seleccionada o dudosa).
+- **Qué piden:** 3-4 líneas + la fuente.
+- **Cuánto pagan:** importe sin y con IVA, valor estimado, duración, prórrogas y forma de pago, **cada uno con su
+  fuente** (documento, apartado y página, y una cita literal cuando ayuda).
+- **Baremo:** lista de `criterio | puntos | cómo se calcula`, la fórmula del precio y la regla de la baja anormal.
+- **Cierre:** la regla del pliego ("15 días naturales…"), la fecha y hora exactas y dónde se presenta.
+- **Notas:** erratas o huecos de los pliegos.
+
+### Reglas que seguimos
+- **Nunca inventar.** Si un dato no está, se escribe "No encontrado en el pliego" y dónde se buscó.
+- **El pliego manda sobre el feed.** Si no coinciden, se usa el pliego y se anota la diferencia.
+- **Fecha de cierre:** muchos pliegos dan una regla ("10 días hábiles") y no una fecha. Entonces la fecha y la hora
+  salen del **anuncio oficial**, se dice de dónde vienen y se comprueba que encajan con la regla, contando días
+  hábiles sin fines de semana ni festivos (el 8-12 es festivo nacional).
+- **Baja anormal "reglamentaria":** cuando el pliego dice "los parámetros reglamentarios", se refiere al art. 85
+  del RGLCAP (RD 1098/2001), que fija los umbrales según el número de licitadores (25, 20 o 10 puntos porcentuales).
+
+### Cosas curiosas encontradas en los pliegos (sirven para el vídeo)
+- Antequera: el PPT dice "suscripciones por tres **meses**" y el PCAP "por tres **años**" (errata del PPT).
+- Santander: la escala de experiencia salta de "3 o 4 entornos" a "6 o 7" y no dice cuánto vale tener 5.
+- Madrid: prevé empezar el contrato el 1-12-2026, antes de que acabe el plazo de ofertas (11-12-2026).
+- AMB (BIMcollab): el PPT lleva en la cabecera el número de expediente de otra licitación (los portátiles).

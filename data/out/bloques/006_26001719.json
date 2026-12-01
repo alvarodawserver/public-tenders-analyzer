@@ -1,0 +1,41 @@
+{
+  "expediente": "006_26001719",
+  "organo": "Institut de Cultura de Barcelona (ICUB)",
+  "titulo": "Servicio de oficina técnica especializada para dar soporte a la planificación, coordinación y seguimiento de los proyectos web impulsados por el ICUB y a la definición de soluciones tecnológicas en el ámbito digital",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/11d02b68-ffda-455e-9986-2ff66b62ef0f/300946888",
+  "categoria": "seleccionada",
+  "documentos": ["006_26001719 PCAP.pdf (PCAP)", "006_26001719 PPT.pdf (PPT)", "Informació de la publicació (ficha de la plataforma)"],
+  "que_piden": {
+    "texto": "Oficina técnica que apoye al ICUB en la planificación, coordinación global y seguimiento de sus proyectos web (incluida la gestión simultánea de varios proyectos y los de mayor complejidad), implante mecanismos de seguimiento y control y dé soporte técnico en la definición y validación de soluciones digitales. No incluye desarrollar tecnología directamente. Equipo previsto: un ingeniero sénior/coordinador (545 h/año) y un ingeniero júnior (800 h/año), con conocimientos de Drupal.",
+    "fuente": "PCAP cláusula 1.1, págs. 3-4: \"servei d'oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment dels projectes web… sense incloure en cap cas la realització directa de desenvolupaments tecnològics\"; cláusula 2.1.2, pág. 5; solvencia, págs. 9-10"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "57.953,80 € (presupuesto máximo; se paga por horas a precios unitarios máximos de 66,44 €/h sénior y 27,18 €/h júnior)", "fuente": "PCAP cláusula 2.1.1-2.1.2, pág. 4: \"57.953,80 euros, pressupost net\""},
+    "importe_con_iva": {"valor": "70.124,10 € (IVA 21 %: 12.170,30 €)", "fuente": "PCAP cláusula 2.1.1, pág. 4: \"el PBL… és de 70.124,10 euros (IVA inclòs)\""},
+    "valor_estimado": {"valor": "278.178,24 € (incluye 3 años de prórroga y un 20 % de modificaciones; contrato sujeto a regulación armonizada)", "fuente": "PCAP cláusula 2.2, pág. 6"},
+    "duracion": {"valor": "1 año desde el 1-1-2027 (o desde el acta de inicio, si es posterior)", "fuente": "PCAP cláusula 3.1, pág. 7"},
+    "prorrogas": {"valor": "Sí: hasta 3 años adicionales (obligatoria para la empresa si se avisa con 2 meses de antelación); además, hasta 9 meses si no se ha formalizado el nuevo contrato", "fuente": "PCAP cláusulas 3.1-3.3, pág. 7: \"Es preveu la possibilitat de prorrogar el contracte fins a 3 anys addicionals\""},
+    "forma_pago": {"valor": "Factura electrónica mensual por las prestaciones (horas) ejecutadas en el mes, revisada y conformada en un máximo de 10 días naturales. Los precios unitarios ofertados se mantienen durante todo el contrato, incluidas las prórrogas; el ICUB no está obligado a agotar el presupuesto.", "fuente": "PCAP cláusula 17.4, pág. 28: \"La contractista ha de presentar la factura electrònica corresponent a les prestacions executades en el període d'un mes\"; cláusulas 2.1.3 y 10.4.1"}
+  },
+  "baremo": {
+    "total_puntos": "100 (45 juicio de valor + 55 automáticos, de los que 25 son precio)",
+    "criterios": [
+      {"criterio": "B1. Propuesta metodológica y organización del servicio", "puntos": "15", "como": "Juicio de valor: metodología (6), organización y reparto de tareas (5), adaptación al contexto ICUB (4)"},
+      {"criterio": "B2. Propuesta de coordinación y gobernanza del servicio", "puntos": "15", "como": "Juicio de valor: modelo de gobernanza (5), coordinación entre agentes (5), gestión de dependencias entre proyectos (5)"},
+      {"criterio": "B3. Propuesta técnica en definición de soluciones digitales", "puntos": "15", "como": "Juicio de valor: análisis de necesidades (5), criterios técnicos y calidad (6), integración en el ecosistema tecnológico (4)"},
+      {"criterio": "C1. Oferta económica: precio/hora ingeniero sénior/coordinador (máx. 66,44 €/h)", "puntos": "15", "como": "Máxima puntuación al precio unitario más bajo admisible; el resto según la fórmula municipal (abajo)"},
+      {"criterio": "C1. Oferta económica: precio/hora ingeniero júnior (máx. 27,18 €/h)", "puntos": "10", "como": "Igual que el anterior"},
+      {"criterio": "C2. Mejora en los mecanismos de seguimiento de proyectos", "puntos": "10", "como": "5 p por sistema avanzado de indicadores (KPI, cuadros de mando) + 5 p por monitorización automatizada (dashboards)"},
+      {"criterio": "C3. Mejora en la periodicidad y el detalle del reporting", "puntos": "10", "como": "Informe quincenal adicional 3 p o semanal 5 p; informes ejecutivos con análisis de riesgos 5 p"},
+      {"criterio": "C4. Mejora en la gestión de riesgos e incidencias", "puntos": "10", "como": "Clasificación y priorización 3 p; procedimientos de respuesta y escalado 3 p; registro y trazabilidad integrados 4 p"}
+    ],
+    "formula_precio": {"texto": "Puntuación = ((Precio unitario máx. − precio unitario ofertado) / (precio unitario máx. − mejor precio unitario ofertado)) × Puntos máx., para cada precio unitario (sénior 15 p, júnior 10 p). Es la fórmula de la Instrucción de la Gerencia Municipal del Ayuntamiento de Barcelona (Decreto de Alcaldía de 22-6-2017, modificado el 22-2-2018). En el PDF está como imagen; se comprobó a mano en la pág. 21.", "fuente": "PCAP cláusula 10.4.1, pág. 21"},
+    "baja_anormal": {"texto": "Presuntamente anormales las ofertas con un diferencial de más del 10 % por debajo de la media aritmética de las ofertas presentadas; con un único licitador, una bajada de precio superior al 20 % respecto al presupuesto neto.", "fuente": "PCAP cláusula 10.6, pág. 23"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Mínimo 30 días naturales desde el envío del anuncio a la Oficina de Publicaciones de la UE (contrato armonizado); la fecha final la indica el anuncio y la hora límite es las 12:00 del último día.", "fuente": "PCAP cláusulas 9.6-9.7, pág. 14: \"El límit horari per presentar les ofertes és les 12:00 hores del darrer dia\""},
+    "fecha_hora": {"valor": "28-12-2026, 12:00", "fuente": "Anuncio oficial (feed de la plataforma de agregación): fin de plazo 2026-12-28 12:00", "comprobacion": "La hora coincide con la del pliego (12:00). Los 30 días se cuentan desde el envío al DOUE, cuya fecha no figura en el pliego."},
+    "lugar": {"texto": "Exclusivamente a través del Portal de contratación electrónica del Ayuntamiento de Barcelona (https://seuelectronica.ajuntament.barcelona.cat/licitacioelectronica); se rechaza cualquier otra vía.", "fuente": "PCAP cláusula 9.8, pág. 14"}
+  },
+  "notas": ["El importe con IVA (70.124,10 €) supera 70.000 €; entra por el criterio sin IVA.", "Es un contrato armonizado: el valor estimado, con prórrogas y modificaciones, llega a 278.178,24 €.", "La fórmula del precio es una imagen en el PDF; Álvaro la comprobó en la pág. 21."]
+}

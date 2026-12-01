@@ -1,0 +1,37 @@
+{
+  "expediente": "310/26",
+  "organo": "Junta de Gobierno del Ayuntamiento de Santander",
+  "titulo": "Suministro de licencias DocuWare y bolsa de horas para actuaciones técnicas de la plataforma",
+  "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D",
+  "categoria": "seleccionada",
+  "documentos": ["DOC…Pliego de clausulas administrativas particulares.pdf (PCAP general)", "DOC…Cuadro de caracteristicas.pdf (cuadro de características del PCAP)", "DOC…Pliego de prescripciones tecnicas.pdf (PPT)", "DOC_CD2026-000839907.pdf (anuncio)"],
+  "que_piden": {
+    "texto": "Renovación de las licencias, suscripciones, actualizaciones y componentes de la plataforma de gestión documental DocuWare del Ayuntamiento (instalación on-premise obligatoria, sin migrar a cloud/SaaS) para 2027-2029, más una bolsa accesoria de 50 horas de consultoría técnica para actualizaciones, adaptaciones o migraciones puntuales. Debe mantener archivadores, Desktop Apps, autoindexación, workflow e integración con el directorio corporativo.",
+    "fuente": "PPT ap. 1-3, págs. 1-2: \"suministro de licencias, suscripciones, actualizaciones y componentes necesarios para mantener operativo el sistema DocuWare existente… bolsa de horas de consultoría técnica especializada, estimada en 50 horas\"; Cuadro de características ap. 1, pág. 1"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "23.170,00 €", "fuente": "Cuadro de características ap. 5, pág. 4: \"Presupuesto de Licitación: 23.170€ más IVA\""},
+    "importe_con_iva": {"valor": "28.035,70 €", "fuente": "Cuadro de características ap. 5, pág. 4: \"más IVA en total: 28.035,70€\""},
+    "valor_estimado": {"valor": "23.170,00 €", "fuente": "Cuadro de características ap. 5, pág. 4"},
+    "duracion": {"valor": "36 meses desde la aceptación de la resolución de adjudicación (periodo previsto: 1-1-2027 a 31-12-2029). Reparto sin IVA: licencias 2027 5.600 €, 2028 5.720 €, 2029 5.850 €; bolsa de 50 horas 6.000 €.", "fuente": "Cuadro de características ap. 7, pág. 5, y ap. 6, pág. 4; PPT ap. 1, pág. 1"},
+    "prorrogas": {"valor": "No se prevén", "fuente": "Cuadro de características ap. 7, pág. 5: \"Ampliación de plazo: no procede\" (el PCAP solo admite prórroga si el cuadro la prevé)"},
+    "forma_pago": {"valor": "Una única factura por cada año de licencia, más las horas técnicas que se usen (justificadas), presentada en FACe o en la sede electrónica y conformada por el responsable del servicio. Sin revisión de precios ni modificaciones previstas.", "fuente": "Cuadro de características ap. 29, pág. 14: \"una única factura por cada año de licencia\"; ap. 28 y 37"}
+  },
+  "baremo": {
+    "total_puntos": "100 (todo cuantificable mediante fórmulas o escalas)",
+    "criterios": [
+      {"criterio": "Precio", "puntos": "75", "como": "P = 75 × (PL − Pov) / (PL − Pob)"},
+      {"criterio": "Experiencia: años como Partner acreditado de DocuWare", "puntos": "10", "como": "Escala: más de 5 años 2 p; más de 10, 5 p; más de 15, 8 p; más de 20, 10 p"},
+      {"criterio": "Experiencia en entornos on-premise de complejidad equivalente", "puntos": "10", "como": "Escala: 1-2 entornos 2 p; 3-4, 4 p; 6-7, 8 p; 8 o más, 10 p (el pliego no indica qué corresponde a 5 entornos)"},
+      {"criterio": "Disponibilidad de personal técnico certificado", "puntos": "5", "como": "Escala: 1 técnico 1 p; 2, 3 p; 3, 4 p; 4 o más, 5 p"}
+    ],
+    "formula_precio": {"texto": "P = 75 × (PL − Pov) / (PL − Pob), donde PL = precio de licitación, Pov = precio de la oferta a valorar y Pob = precio de la oferta más baja.", "fuente": "Cuadro de características ap. 15, págs. 8-9"},
+    "baja_anormal": {"texto": "Puede ser anormalmente baja la oferta inferior en más de 10 unidades porcentuales a la media aritmética de las ofertas admitidas; se sigue el procedimiento del art. 149 LCSP.", "fuente": "Cuadro de características ap. 18, pág. 11"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Procedimiento abierto súper-simplificado (art. 159.6 LCSP): 10 días hábiles desde la publicación; el plazo termina a las 23:59.", "fuente": "Cuadro de características ap. 10, pág. 6: \"10 días hábiles desde publicación. El plazo finaliza a las 23:59 horas\""},
+    "fecha_hora": {"valor": "10-12-2026, 23:59", "fuente": "Anuncio (DOC_CD2026-000839907.pdf): \"Plazo de Presentación de Oferta. Hasta el 10/12/2026 a las 23:59\"", "comprobacion": "Publicada el 24-11-2026. Contando 10 días hábiles desde el 25-11 sin fines de semana ni el 8-12 saldría el 9-12; el anuncio da un día más (puede deberse a otro festivo o a un margen del órgano). Se toma la fecha del anuncio."},
+    "lugar": {"texto": "En formato electrónico, a través de la Plataforma de Contratación del Sector Público (un único sobre o archivo electrónico).", "fuente": "Cuadro de características ap. 15, págs. 7-8: \"En formato electrónico: Plataforma de Contratación del Sector Público\""}
+  },
+  "notas": ["Los datos económicos y el baremo están en un \"Cuadro de características\" aparte, que solo aparece en la vista Html de la publicación del pliego.", "Hueco en el baremo: la escala de entornos on-premise salta de \"3 o 4\" a \"6 o 7\" y no puntúa explícitamente 5 entornos."]
+}

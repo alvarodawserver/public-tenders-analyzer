@@ -1,0 +1,34 @@
+{
+  "expediente": "2026CONTRA000112",
+  "organo": "Teniente de Alcalde de Contratación del Ayuntamiento de Antequera",
+  "titulo": "Adquisición de tres licencias de Autodesk Architecture, Engineering and Construction Collection para Urbanismo, con vigencia de tres años, y el servicio de soporte técnico para su instalación y mantenimiento",
+  "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qyvu%2BZ7rojcaF6cS8TCh%2FA%3D%3D",
+  "categoria": "seleccionada",
+  "documentos": ["DOC…PCAP 2026-112.pdf (PCAP)", "DOC…PPT 2026-112.pdf (PPT)", "DOC_CD2026-000843174.pdf (anuncio)"],
+  "que_piden": {
+    "texto": "Suscripción durante tres años de 3 licencias de Autodesk AEC Collection (AutoCAD, Revit, Civil 3D, InfraWorks, Navisworks y complementos) para el área de obras municipales, más el soporte técnico para su instalación y mantenimiento: resolución de incidencias por varios canales, actualización a nuevas versiones y herramientas de administración de licencias. Contrato mixto de suministro y servicios.",
+    "fuente": "PPT ap. 1-2, pág. 1: \"adquisición del suministro por suscripción de 3 licencias de Autodesk Architecture, Engineering and Construcction Collection, con una vigencia de tres años, así como el servicio de soporte técnico\"; PCAP cláusula 4, pág. 4"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "33.600,00 € (30.000 € licencias + 3.600 € instalación y soporte)", "fuente": "PCAP cláusula 4, pág. 4: \"TREINTA Y TRES MIL SEISCIENTOS EUROS (33.600,00 €) corresponden a la base imponible\""},
+    "importe_con_iva": {"valor": "40.656,00 € (IVA 21 %: 7.056,00 €)", "fuente": "PCAP cláusula 4, pág. 4: \"El presupuesto base de licitación es de CUARENTA MIL SEISCIENTOS CINCUENTA Y SEIS EUROS (40.656,00 €)\""},
+    "valor_estimado": {"valor": "33.600,00 €", "fuente": "PCAP cláusula 4, pág. 5"},
+    "duracion": {"valor": "36 meses desde la formalización (el PPT lo sitúa del 1-2-2027 al 31-1-2030)", "fuente": "PCAP cláusula 7, pág. 5; PPT ap. 8, pág. 4"},
+    "prorrogas": {"valor": "No (sin posibilidad de prórroga)", "fuente": "PCAP cláusula 7, pág. 5: \"La duración será de 36 meses a contar desde la formalización del contrato, sin posibilidad de prórroga\""},
+    "forma_pago": {"valor": "Factura conformada (electrónica) en cuatro fases: 30.000 € sin IVA tras instalar y poner en marcha las 3 licencias, y 1.200 € sin IVA al término de cada uno de los tres años de soporte.", "fuente": "PPT ap. 4, pág. 3: \"La facturación del suministro se podrá realizar en cuatro fases\"; PCAP cláusula 21.1, pág. 19-20"}
+  },
+  "baremo": {
+    "total_puntos": "100 (solo precio)",
+    "criterios": [
+      {"criterio": "Menor oferta económica sobre el presupuesto base de licitación", "puntos": "100", "como": "Proporcional a la oferta más baja: Pt = (Ofx / Oft) × 100"}
+    ],
+    "formula_precio": {"texto": "Pt = (Ofx / Oft) × Pmax, donde Ofx = oferta más baja, Oft = oferta que se valora y Pmax = 100 puntos. 100 puntos a la oferta más baja y el resto proporcional; dos decimales.", "fuente": "PCAP cláusula 11, pág. 11"},
+    "baja_anormal": {"texto": "Solo respecto al precio, según los parámetros del artículo 85 del RGLCAP; el licitador afectado tiene 5 días hábiles para justificar su oferta (art. 149.4 LCSP).", "fuente": "PCAP cláusula 12, pág. 12: \"Precio ofertado: De acuerdo con los parámetros establecidos en el artículo 85 del RGLCAP\""}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "15 días naturales desde el día siguiente a la publicación del anuncio en el perfil del contratante.", "fuente": "PCAP cláusula 9.2, pág. 8-9: \"dentro del plazo de quince días naturales contados a partir del día siguiente al de publicación del anuncio de licitación en el perfil de contratante\""},
+    "fecha_hora": {"valor": "09-12-2026, 23:59", "fuente": "Anuncio (DOC_CD2026-000843174.pdf, pág. 2): \"Plazo de Presentación de Oferta. Hasta el 09/12/2026 a las 23:59\"", "comprobacion": "Publicada el 24-11-2026; 15 días naturales desde el 25-11 = 9-12-2026. Coincide."},
+    "lugar": {"texto": "Exclusivamente de forma electrónica, con la herramienta de preparación y presentación de ofertas de la Plataforma de Contratación del Sector Público; no se admiten otros medios o portales.", "fuente": "PCAP cláusula 9.2, pág. 8"}
+  },
+  "notas": ["Errata en el PPT (ap. 4, pág. 3): dice \"suscripciones por tres meses\"; el PCAP (cláusula 4) dice \"por tres años\", que es lo coherente con la duración de 36 meses."]
+}

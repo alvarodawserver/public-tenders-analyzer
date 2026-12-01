@@ -1,0 +1,34 @@
+{
+  "expediente": "2611MS04",
+  "organo": "Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)",
+  "titulo": "Suministro de la renovación por un año de la suscripción de las licencias de Red Hat",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/4f2c6e23-791f-4bcb-abf9-fda32fbc0089/300947898",
+  "categoria": "seleccionada",
+  "documentos": ["PCA QC 2611MS04.pdf (PCAP + cuadro de características)", "PPT 2611MS04.pdf (PPT)", "Informació de la publicació (ficha de la plataforma)"],
+  "que_piden": {
+    "texto": "Renovar durante un año más las suscripciones de licencias Red Hat de la CCMA: 17 Red Hat Enterprise Linux Server Standard (nodos físicos o virtuales) y 1 Red Hat JBoss Enterprise Application Platform 16-Core Standard, cuyo mantenimiento vence el 14-01-2027. Sin lotes.",
+    "fuente": "PPT ap. 1-2, pág. 1: \"Renovar per una any més les subscripcions de les llicències de RedHat\"; PCAP, cuadro A, pág. 18"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "22.000,00 €", "fuente": "PCAP, cuadro de características B2, pág. 18: \"Pressupost base de licitació: 22.000,00 € + 21% IVA\""},
+    "importe_con_iva": {"valor": "26.620,00 €", "fuente": "PCAP, cuadro B2, pág. 18: \"22.000,00 € + 21% IVA = 26.620,00€\""},
+    "valor_estimado": {"valor": "22.000,00 €", "fuente": "PCAP, cuadro B1, pág. 18"},
+    "duracion": {"valor": "1 año", "fuente": "PCAP, cuadro C, pág. 19: \"Durada inicial: 1 any\""},
+    "prorrogas": {"valor": "No", "fuente": "PCAP, cuadro C, pág. 19: \"Pròrrogues: SÍ: NO: X\""},
+    "forma_pago": {"valor": "Transferencia bancaria el día 30 del mes siguiente a la fecha de la factura; la factura (electrónica) debe llevar como máximo fecha del día 30 del mes de la prestación y llegar antes del día 5 del mes siguiente. Sin condiciones especiales de pago ni revisión de precios.", "fuente": "PCAP cláusula 16.1, pág. 8: \"el dia 30 del mes següent al de la data de la factura\"; cuadro J y K, págs. 21-22"}
+  },
+  "baremo": {
+    "total_puntos": "100 (solo precio)",
+    "criterios": [
+      {"criterio": "Proposición económica (precio máximo 22.000,00 € sin IVA)", "puntos": "100", "como": "P = N × (Om / Ov)"}
+    ],
+    "formula_precio": {"texto": "P = N · (Om / Ov), donde P = puntuación, N = puntuación máxima, Om = oferta más económica y Ov = precio de la oferta que se puntúa. Oferta en blanco = importe máximo; oferta a 0 € = 1 €; superar el máximo supone la exclusión.", "fuente": "PCAP, cuadro H, págs. 20-21"},
+    "baja_anormal": {"texto": "Se aprecia temeridad cuando el precio de la oferta es un 20 % inferior a la media de las ofertas presentadas; la empresa dispone de 5 días hábiles para justificarla (art. 149 LCSP).", "fuente": "PCAP, cuadro H, pág. 21: \"quan una oferta sigui un 20% inferior al de la mitjana de les ofertes presentades\""}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Las propuestas se pueden presentar hasta las 13:00:59 del 9 de diciembre (2026).", "fuente": "PCAP cláusula 9.1, pág. 4: \"Les propostes es podran presentar fins a les 13:00:59 hores del dia 9 de desembre\""},
+    "fecha_hora": {"valor": "09-12-2026, 13:00:59", "fuente": "PCAP cláusula 9.1, pág. 4 (el pliego fija la fecha y la hora)", "comprobacion": "Coincide con el anuncio oficial (feed): 2026-12-09 13:00:59."},
+    "lugar": {"texto": "Solo por vía telemática en la Plataforma de Serveis de Contractació Pública de la Generalitat de Catalunya, desde el perfil del contratante de la CCMA (herramienta Sobre Digital).", "fuente": "PCAP cláusula 9.1, pág. 4: \"únicament i exclusiva per mitjà telemàtic a la Plataforma de la Contractació Pública de la Generalitat de Catalunya des del perfil del contractant de la CCMA\""}
+  },
+  "notas": ["No se exige solvencia ni garantía definitiva (procedimiento abierto simplificado abreujat; cuadro E e I)."]
+}

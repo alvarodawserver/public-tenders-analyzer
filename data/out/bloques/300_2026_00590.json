@@ -1,0 +1,39 @@
+{
+  "expediente": "300/2026/00590",
+  "organo": "Área de Gobierno de Cultura, Turismo y Deporte del Ayuntamiento de Madrid (Director General de Bibliotecas, Archivos y Museos)",
+  "titulo": "Contrato de suministro de una plataforma para la gestión de clubs de lectura virtuales y las licencias de ebooks necesarias para su desarrollo",
+  "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D",
+  "categoria": "seleccionada",
+  "documentos": ["DOC…PliegodeClusulasAdminist…PCA_OE.pdf (PCAP con Anexo I de características)", "DOC…PPTClubLecturaVirtualfirmado….pdf (PPT)", "DOC_CD2026-000839032.pdf (anuncio)"],
+  "que_piden": {
+    "texto": "Arrendamiento de una plataforma web para gestionar los clubes de lectura virtuales de la Red de Bibliotecas Públicas Municipales de Madrid: salas de lectura, préstamo temporal de las licencias de libros electrónicos necesarias y mantenimiento de la plataforma (software, hardware y comunicaciones incluidos). Debe estar accesible 24×7, ser compatible con navegadores y móviles, cumplir el RD 1112/2018 de accesibilidad y adaptarse a la imagen corporativa.",
+    "fuente": "PPT ap. 1 y 2.1, pág. 1: \"arrendamiento de una plataforma para la gestión de clubes de lectura virtual, que incluirá tanto las salas de lectura, las licencias de libros electrónicos… como el mantenimiento de la plataforma\"; Anexo I PCAP, ap. 1.1 y 1.3, pág. 35"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "28.820,96 €", "fuente": "Anexo I PCAP, ap. 5, pág. 37: \"Presupuesto (IVA excluido): 28.820,96 euros\""},
+    "importe_con_iva": {"valor": "34.873,36 € (IVA 21 %: 6.052,40 €)", "fuente": "Anexo I PCAP, ap. 5, pág. 37: \"Presupuesto base de licitación: 34.873,36 euros, IVA incluido\""},
+    "valor_estimado": {"valor": "57.641,92 € (incluye la prórroga)", "fuente": "Anexo I PCAP, ap. 4, pág. 37"},
+    "duracion": {"valor": "24 meses desde la fecha que fije la notificación de la adjudicación (inicio previsto el 1-12-2026). Anualidades con IVA: 2027 17.436,68 €, 2028 17.436,68 €.", "fuente": "Anexo I PCAP, ap. 8, pág. 39, y ap. 5, pág. 38"},
+    "prorrogas": {"valor": "Sí: hasta 24 meses más; duración máxima con prórroga, 4 años", "fuente": "Anexo I PCAP, ap. 8, pág. 39: \"Prórroga: Podrá prorrogarse hasta 24 meses. La duración máxima del contrato, incluida la prórroga será 4 años\""},
+    "forma_pago": {"valor": "Factura trimestral por importe igual al precio adjudicado dividido entre 8; factura electrónica por FACe si supera 5.000 €. Precio a tanto alzado, sin revisión de precios ni abonos a cuenta.", "fuente": "Anexo I PCAP, ap. 7, págs. 38-39: \"Se formalizará una factura con periodicidad trimestral. El importe de la factura será el resultado de dividir el importe adjudicado entre 8\"; ap. 6"}
+  },
+  "baremo": {
+    "total_puntos": "100 (todo valorable en cifras o porcentajes: 35 precio + 65 cualitativos)",
+    "criterios": [
+      {"criterio": "Oferta económica (porcentaje de descuento sobre el PBL sin IVA)", "puntos": "35", "como": "35 puntos al mayor descuento, 0 a quien no descuenta, el resto proporcional (fórmula abajo)"},
+      {"criterio": "Plazo de respuesta a incidencias de gravedad alta (máx. PPT: 3 h)", "puntos": "12", "como": "Menos de 1 h: 12 p; de 1 a 2 h: 10 p; de 2 a 3 h: 8 p"},
+      {"criterio": "Plazo de respuesta a incidencias de gravedad media (máx. PPT: 24 h)", "puntos": "6", "como": "Menos de 8 h: 6 p; de 8 a 12 h: 4 p; de 12 a 24 h: 3 p"},
+      {"criterio": "Plazo de respuesta a incidencias de gravedad baja (máx. PPT: 72 h)", "puntos": "2", "como": "Menos de 24 h: 2 p; de 24 a 72 h: 1 p (sin reducción de los plazos del PPT: 0 p)"},
+      {"criterio": "Plazo de disponibilidad de los libros electrónicos (máx. PPT: 24 h)", "puntos": "15", "como": "Menos de 8 h: 15 p; 8-12 h: 10 p; 12-16 h: 5 p; 16-20 h: 3 p; 20-24 h: 1 p; 24 h: 0 p"},
+      {"criterio": "Contenidos adicionales de la plataforma", "puntos": "30", "como": "7,5 p por cada uno: alojamiento de audio y vídeo (mp3, mp4, AVI, MOV); sala de videoconferencia; programación de lecturas, actividades, chat y foros en las salas; foro permanente general"}
+    ],
+    "formula_precio": {"texto": "Y = M × X / K, donde Y = puntuación de la oferta, M = 35 puntos, X = descuento ofertado sobre el PBL sin IVA y K = mayor descuento de las ofertas admitidas (IVA excluido). La fórmula está como imagen en el PDF; se comprobó a mano en la pág. 41.", "fuente": "Anexo I PCAP, ap. 14.1, págs. 40-41"},
+    "baja_anormal": {"texto": "Se mira la baja total: la baja en precio más unas bajas adicionales asignadas a las mejoras ofertadas (p. ej. +0,40 % por responder a incidencias altas en menos de 1 h, +0,50 % por libros disponibles en menos de 8 h, +0,10 % por cada contenido adicional). Es anormal: con 1 licitador, una baja total superior a 25 puntos porcentuales; con 2, la que supere en 20 puntos a la otra; con 3 o más, la que supere en al menos 10 puntos la media de las bajas totales. Plazo de justificación: 5 días hábiles.", "fuente": "Anexo I PCAP, ap. 15, págs. 43-44"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "Las proposiciones se presentan en los términos del anuncio de licitación (art. 159 LCSP); el pliego no fija una regla propia de plazo.", "fuente": "PCAP cláusula 18, pág. 11: \"las proposiciones deberán presentarse en los términos que figuren en el anuncio de licitación\""},
+    "fecha_hora": {"valor": "11-12-2026, 23:59", "fuente": "Anuncio (DOC_CD2026-000839032.pdf): \"Plazo de Presentación de Oferta. Hasta el 11/12/2026 a las 23:59\"", "comprobacion": "El pliego remite al anuncio, así que no hay regla con la que contrastarlo."},
+    "lugar": {"texto": "Electrónicamente en la Plataforma de Contratación del Sector Público (PLACSP), en un único sobre o archivo electrónico. Si el envío se hace en dos fases (huella hash + oferta), la oferta puede entregarse en 24 h en el Registro del Área de Gobierno de Cultura, Turismo y Deporte.", "fuente": "PCAP cláusula 18, pág. 11; Anexo I, ap. 13, pág. 40"}
+  },
+  "notas": ["La fórmula del precio es una imagen dentro del PDF: el texto extraído solo tiene la leyenda de las variables. Álvaro la comprobó en el PDF (pág. 41): Y = M × X / K.", "Incoherencia del pliego: prevé el inicio el 1-12-2026, antes del fin del plazo de ofertas (11-12-2026); las anualidades asignan 0 € a 2026.", "El Anexo I usa el CPV 30211300 (plataformas informáticas)."]
+}

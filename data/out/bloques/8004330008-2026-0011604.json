@@ -1,0 +1,39 @@
+{
+  "expediente": "8004330008-2026-0011604",
+  "organo": "Diputació de Tarragona",
+  "titulo": "Suministro de la plataforma de gestión de tiques GLPI en modalidad SaaS para la Diputació de Tarragona y los consejos comarcales del Camp de Tarragona, Terres de l'Ebre y Baix Penedès",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/eed8f7af-3fd6-4bdd-b7a7-de98a64f5c05/300948818",
+  "categoria": "seleccionada",
+  "documentos": ["PCA_8004330008_2026_0011604.pdf (PCAP con cuadro resumen y Annex XII de criterios)", "PPT_8004330008_2026_0011604.pdf (PPT)", "Informació de la publicació (ficha de la plataforma)"],
+  "que_piden": {
+    "texto": "Suministro de la plataforma de helpdesk e inventario GLPI en modalidad SaaS (alojada en la nube), con las licencias de uso y de mantenimiento avanzado y el soporte, para la Diputació y los consejos comarcales del Camp de Tarragona, Terres de l'Ebre y Baix Penedès: hasta 50 usuarios técnicos y usuarios finales municipales ilimitados. Se puntúan mejoras como plugins de IA (clasificación automática de incidencias, chatbot), control remoto integrado e integración con el SIG municipal SITMUN.",
+    "fuente": "PCAP, cuadro resumen B, pág. 1: \"subministrament de la plataforma GLPI en modalitat SaaS (Software as a Service)… amb la subscripció de les llicències dels productes GLPI i de manteniment i suport\"; PPT ap. 1.1, pág. 3; Annex XII, págs. 41-43"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "57.600,00 €", "fuente": "PCAP, cuadro resumen E, pág. 3: \"Pressupost base de licitació (IVA exclòs) 57.600,00 €\""},
+    "importe_con_iva": {"valor": "69.696,00 € (IVA 21 %: 12.096,00 €)", "fuente": "PCAP, cuadro resumen E, pág. 3"},
+    "valor_estimado": {"valor": "59.904,00 € (incluye un 4 % de modificaciones previstas, 2.304,00 €)", "fuente": "PCAP, cuadro resumen F, pág. 3"},
+    "duracion": {"valor": "4 años, con inicio previsto el 1-1-2027 (o la fecha de formalización si es posterior); anualidades 2027-2030", "fuente": "PCAP, cuadro resumen L, K e I, pág. 4: \"TERMINI EXECUCIÓ 4 anys\""},
+    "prorrogas": {"valor": "No", "fuente": "PCAP, cuadro resumen L, pág. 4: \"Pròrroga ( ) SI ( x ) NO\""},
+    "forma_pago": {"valor": "Pagos anuales al inicio de cada año de suscripción (2027, 2028, 2029 y 2030), una vez activadas las suscripciones cloud y comprobadas por los técnicos de la Diputació. Factura electrónica Facturae (sede electrónica o e.Fact). Sin revisión de precios.", "fuente": "PCAP, cuadro resumen X, págs. 5-6: \"Pagaments anuals a l'inici de la subscripció de la llicència, 2027, 2028, 2029 i 2030\"; cuadro Q, pág. 5"}
+  },
+  "baremo": {
+    "total_puntos": "100 (todos automáticos: 20 precio + 80 mejoras)",
+    "criterios": [
+      {"criterio": "Oferta económica", "puntos": "20", "como": "Fórmula del Annex XII (abajo); ofertas por encima del importe base, excluidas"},
+      {"criterio": "Disponibilidad de la plataforma superior al 99,00 % (certificado del proveedor cloud)", "puntos": "10", "como": "99,01-99,49 %: 2 p; 99,50-99,74 %: 5 p; ≥ 99,75 %: 10 p"},
+      {"criterio": "Mejoras de mantenimiento: horario ampliado, paradas en franjas de menor impacto y copias de seguridad", "puntos": "15", "como": "Hasta 5 p por apartado, opciones A/B/C de 2, 3,5 o 5 p (no acumulables)"},
+      {"criterio": "Plugins adicionales: control remoto integrado (10), IA para clasificar y enrutar tiques (10), chatbot con IA generativa (5), mantenimiento predictivo de activos (5)", "puntos": "30", "como": "Suma de los apartados comprometidos en la declaración"},
+      {"criterio": "Explotación de datos y analítica integrada (10) e integración con SITMUN (5)", "puntos": "15", "como": "Suma de los apartados comprometidos"},
+      {"criterio": "Integración móvil: notificaciones push en tiempo real (7) y gestión documental móvil (3)", "puntos": "10", "como": "Suma de los apartados comprometidos"}
+    ],
+    "formula_precio": {"texto": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P, con VP = 1 e IL = 57.600,00 € (importes sin IVA; Ov = oferta valorada, Om = oferta más baja, P = 20 puntos). La mayor baja obtiene 20 puntos. El texto extraído del PDF aplanó la fracción (\"Pv = [1 − (Ov − Om IL ) × ( 1 VP)] × P\"); la reconstrucción coincide con la fórmula de la Directriu 1/2020 de la Generalitat, que el pliego de PR-2027-50 cita con todas sus variables.", "fuente": "PCAP, Annex XII, criterio 1, pág. 41"},
+    "baja_anormal": {"texto": "Se valora la oferta en su conjunto (por puntuación). 1 licitador: anormal si el precio es un 25 % inferior al presupuesto y además supera el 80 % de los puntos no económicos. 2 licitadores: si su puntuación total supera en más de un 20 % a la más baja. 3 o más: si supera en más de un 10 % la media aritmética de las puntuaciones (excluyendo antes las inferiores al 90 % de la media, si las hay).", "fuente": "PCAP, Annex XII, págs. 43-44"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "No inferior al del art. 159 LCSP; la fecha y la hora concretas se fijan en el anuncio de licitación del perfil del contratante.", "fuente": "PCAP cláusula 2.2, pág. 13: \"El termini de presentació de proposicions no serà inferior a l'establert a l'art. 159 de la LCSP i es concretarà la data i hora en l'anunci de licitació\""},
+    "fecha_hora": {"valor": "02-12-2026, 14:00", "fuente": "Ficha de la publicación (Plataforma de Serveis de Contractació Pública): \"Termini de presentació d'ofertes: 02/12/2026 14:00:00\"; coincide con el feed", "comprobacion": "Desde el 25-11 son 6 días hábiles: menos de los 10 del procedimiento abreviado, salvo que se aplique el supuesto de 5 días hábiles del art. 159.6 para bienes corrientes. El pliego no lo concreta."},
+    "lugar": {"texto": "Sobre electrónico en la Plataforma de contratación electrónica de la Diputació de Tarragona (https://pdc.diputaciodetarragona.cat/), con alta previa en su registro de licitadores y su programa de presentación de sobres.", "fuente": "PCAP cláusula 2.2, pág. 13: \"mitjançant el sobre electrònic que estarà disponible a la Plataforma de contractació electrònica de la Diputació de Tarragona\""}
+  },
+  "notas": ["El importe con IVA (69.696,00 €) queda justo por debajo de 70.000 €.", "La fórmula del precio salió desordenada al extraer el texto del PDF; se reconstruyó con la Directriu 1/2020 y Álvaro la comprobó en el PDF (pág. 41).","La oferta no se presenta en la plataforma catalana general sino en la plataforma propia de la Diputació."]
+}

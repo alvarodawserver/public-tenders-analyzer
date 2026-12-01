@@ -1,0 +1,36 @@
+{
+  "expediente": "CONMIX-0310/2026",
+  "organo": "Ajuntament de Reus",
+  "titulo": "Suministro de un sistema de digitalización y clasificación automática de documentos del archivo en papel de RRHH y de un chatbot para el espacio laboral",
+  "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/d1a0b606-81fb-462d-b1c7-4766eb3b33f6/300948441",
+  "categoria": "seleccionada",
+  "documentos": ["PCAP dilignciat.pdf (PCAP + cuadro de características)", "Plec prescripcions tècniques dilig.pdf (PPT)"],
+  "que_piden": {
+    "texto": "Suministro de un sistema que digitaliza y clasifica automáticamente con IA los documentos en papel del archivo de Recursos Humanos, con soporte técnico en la nube durante 1 año, y de un asistente virtual o chatbot con IA generativa integrado en la intranet municipal para consultar la normativa, las instrucciones y el convenio laboral. Contrato mixto de suministro y servicios, sin lotes.",
+    "fuente": "PCAP, cuadro de características, apartado A, pág. 4: \"Subministrament d'un sistema de digitalització i classificació automatitzat de documents en format paper de l'arxiu de RRHH usant IA\" / \"Assistent Virtual web o Xatbot conversacional integrat a l'espai laboral de la intranet municipal… usant IA Generativa\""
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "28.181,76 €", "fuente": "PCAP B2, pág. 5 (duración inicial; es la suma de los 3 precios máximos del baremo: 18.798,50 + 3.759,70 + 5.623,56)"},
+    "importe_con_iva": {"valor": "34.099,93 €", "fuente": "PCAP B3, pág. 5: \"El pressupost base de licitació total és de 34.099,93€, IVA inclòs\""},
+    "valor_estimado": {"valor": "33.818,11 € (incluye un 20 % de posibles modificaciones)", "fuente": "PCAP B2, pág. 5"},
+    "duracion": {"valor": "1 año y 6 meses desde el día siguiente a la formalización: 6 meses de suministro e implantación + 1 año de soporte y mantenimiento en la nube", "fuente": "PCAP D, pág. 9: \"La durada del contracte és d'un any i sis mesos\""},
+    "prorrogas": {"valor": "No se prevén", "fuente": "PCAP D, pág. 9: el apartado D, al que remite la cláusula 4 (pág. 21) para las prórrogas, no establece ninguna"},
+    "forma_pago": {"valor": "Factura electrónica (Facturae). Cada sistema se factura al firmar su acta de recepción; el soporte y mantenimiento en la nube, trimestralmente por servicios prestados. Plazos de pago del art. 198 LCSP. Sin revisión de precios.", "fuente": "PPT apartado 18, pág. 35; PCAP cláusula 27.2, pág. 40; PCAP Q, pág. 18"}
+  },
+  "baremo": {
+    "total_puntos": "100 (todo criterios automáticos de precio)",
+    "criterios": [
+      {"criterio": "Precio del sistema de digitalización y clasificación automática (máx. 18.798,50 € sin IVA)", "puntos": "67", "como": "Fórmula de precio"},
+      {"criterio": "Precio del asistente virtual / chatbot (máx. 3.759,70 € sin IVA)", "puntos": "13", "como": "Fórmula de precio"},
+      {"criterio": "Precio del soporte, mantenimiento y servicio en la nube (máx. 5.623,56 € sin IVA)", "puntos": "20", "como": "Fórmula de precio"}
+    ],
+    "formula_precio": {"texto": "Pi = Pmax × (IMax − Ov) / (IMax − Om), donde Pmax = puntos máximos del criterio, IMax = precio máximo, Ov = oferta valorada, Om = oferta más baja (todo sin IVA). Redondeo a 2 decimales. Una oferta sin rebaja obtiene 0 puntos.", "fuente": "PCAP H, pág. 13"},
+    "baja_anormal": {"texto": "Sobre el precio global (suma de los tres): 1 licitador, más de 25 puntos porcentuales por debajo del presupuesto; 2 licitadores, más de 20 puntos por debajo de la otra oferta; 3 licitadores, más de 10 puntos por debajo de la media (excluyendo la oferta más alta si supera la media en más de 10 puntos); 4 o más, más de 10 puntos por debajo de la media, recalculada sin las ofertas que la superen en más de 10 puntos (mínimo las 3 más bajas).", "fuente": "PCAP I, pág. 15"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "10 días hábiles desde el día siguiente a la publicación del anuncio en el perfil del contratante; si el último día es inhábil, pasa al siguiente hábil.", "fuente": "PCAP U.a, pág. 18: \"10 dies hàbils a comptar des de l'endemà de la publicació de l'anunci de licitació al perfil del contractant\""},
+    "fecha_hora": {"valor": "09-12-2026, 23:59", "fuente": "Anuncio oficial (feed de la PLACSP, plataforma de agregación); el pliego no fija fecha concreta", "comprobacion": "Publicada el martes 24-11-2026; 10 días hábiles desde el 25-11, sin fines de semana ni el 8-12 (festivo) = 9-12-2026. Coincide."},
+    "lugar": {"texto": "Solo electrónicamente, con la herramienta «presentació telemàtica d'ofertes» del Perfil del Contractant del Ajuntament de Reus.", "fuente": "PCAP F, pág. 9, y U.c, pág. 18"}
+  },
+  "notas": []
+}
