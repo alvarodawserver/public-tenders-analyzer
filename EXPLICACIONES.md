@@ -290,3 +290,92 @@ selected: 12 | borderline: 4 | excluded: 43 | pending manual review: 0
 > catalán, y una revisión manual de cada candidata con su motivo por escrito. El importe se filtra sin IVA por
 > debajo de 70.000 €, y los casos frontera llevan un aviso. De 575 licitaciones salieron 59 con alguna señal
 > informática y 12 seleccionadas: casi todas licencias o SaaS, una de IA y una de web."
+
+---
+
+## Paso 3b — Comprobar que las excluidas están bien excluidas
+
+Un filtro se puede equivocar de dos maneras:
+- **Falso positivo**: deja entrar algo que no es del tema (por ejemplo, una megafonía con un CPV que empieza por 48).
+  Se ve fácil, porque está en la lista y se revisa a mano.
+- **Falso negativo**: deja fuera algo que sí es del tema. Es más peligroso, porque **no aparece en ningún sitio**: las
+  licitaciones sin ninguna señal informática ni siquiera llegan a `excluded.csv`.
+
+Por eso este paso revisa las 43 excluidas visibles y también las ~500 "invisibles".
+
+### 1. Los lotes: un fallo real
+
+Un **lote** es un trozo de una licitación que se adjudica por separado. Ejemplo: un ayuntamiento licita
+"territorio inteligente" en 5 lotes (tráfico, cámaras, redes, farolas y una plataforma de software). Una empresa
+puede presentarse solo a uno. Cada lote tiene **su propio importe y sus propios CPV** (especificación, §4.11).
+
+`parse_feed.py` no leía los lotes, y eso tenía dos consecuencias:
+- Si los CPV de software solo estaban dentro de un lote, el filtro no los veía. Le pasó a `P4103400J-2026/000463-PCA`.
+- No sabíamos si había algún lote por debajo de 70.000 €.
+
+**Arreglo:** la función nueva `lot_info()` añade tres columnas: `num_lotes`, `importes_lotes` y `cpv_lotes`. Hay
+100 licitaciones con lotes de 575. En `filter.py`, `signals()` mira también los CPV de los lotes, y
+`amount_status()` tiene el estado nuevo `lote_bajo_70k`.
+
+**Regla decidida:** el reto pide *licitaciones*, y un lote es solo una parte. La lista principal se decide por el
+**importe total**. Si el total pasa de 70.000 € pero algún **lote informático** no llega, va a **dudosas** (es una
+oportunidad de trabajo, pero no es la respuesta al reto). En `P4103400J`, el lote barato (68.471 €) era hardware de
+red y el de software costaba 96.038 €, así que se excluyó.
+
+> Curiosidad: la propia especificación tiene las etiquetas cambiadas en los importes de lote (pág. 61 dice que
+> `TaxExclusiveAmount` es "con impuestos"), pero su ejemplo (pág. 62) demuestra lo contrario.
+
+### 2. El barrido de falsos negativos: `src/check_exclusions.py`
+
+Es como pescar con dos redes:
+- **El filtro** es una red de malla fina: solo atrapa señales claras (CPV 72/48 y palabras concretas).
+- **El barrido** es una red de malla gorda que se echa solo sobre lo que el filtro dejó pasar. Usa a propósito las
+  palabras genéricas que el filtro descarta por ruidosas ("sistema", "programa", "datos", "licencia"…) y más
+  familias de CPV.
+
+No decide nada: escribe `revision_exclusiones.csv` para leerlo a mano, y elige 10 licitaciones **al azar con una
+semilla fija** (siempre las mismas, para que cualquiera pueda repetir la comprobación) para verlas en la web.
+
+**Resultado:** de 250 no candidatas (por debajo de 70.000 € o sin importe), la red gorda atrapó 83, y todas eran
+ruido:
+- "programa" → programas europeos (Interreg, Erasmus) y un programa de senderismo.
+- "dominio" → "dominio público" (concesiones de bares), no dominios web.
+- "red" → red de alcantarillado y Red de Espacios Naturales.
+
+Ningún falso negativo. Solo hubo una duda, una auditoría ISO 9001 + ENS (seguridad), que se excluyó porque es
+certificación y no software. **Esto confirma que hicimos bien en no meter palabras genéricas en el filtro.**
+
+### 3. Comprobado a mano en la web
+
+- 4 de las excluidas a mano (fibra + firewall de RTVE, megafonía de Cáceres, barco puerta de Ferrol y aviónica de
+  Aena): todas bien excluidas.
+- 3 de las excluidas por importe: el número que usamos es el **presupuesto base sin IVA**, no el **valor estimado**
+  (que suma prórrogas y modificaciones, y en el BIFAP era justo el doble). Los importes de los lotes coinciden con la web.
+
+### 4. Contraste con el buscador oficial de la PLACSP
+
+Búsqueda en el navegador: CPV 72000000 y 48000000, fecha del 24/11 al 24/11.
+- **Sin filtro de estado salen 213**: el buscador cuenta adjudicaciones, formalizaciones, republicaciones…
+- **Con estado "Publicada" salen 46.** Las cruzamos una a una: 35 son nuestras, 4 son republicaciones y 7 se
+  publicaron por primera vez antes del 24-11 (ese día solo se modificaron).
+- **Conclusión:** la fecha del buscador es la de **última modificación**, no la de primera publicación. Una de ellas
+  no tiene ningún anuncio fechado el 24-11 y sale igual. No falta ninguna licitación publicada por primera vez ese día.
+- Las informáticas de menos de 70.000 € que solo se modificaron el 24-11 (4 casos) **no entran en el resultado**:
+  el reto pide lo publicado ese día. Quedan en NOTES.md como categoría aparte, "frontera de fecha", por si alguien
+  compara con el buscador y pregunta por ellas.
+
+### Resultado
+
+```
+selected: 12 | borderline: 4 | excluded: 44 | pending manual review: 0
+```
+
+La lista principal no cambia (12 seleccionadas y 4 dudosas), pero ahora está **comprobada desde fuera**: las
+excluidas, las invisibles y el buscador oficial.
+
+### Frase resumen para el vídeo
+
+> "Antes de bajar pliegos comprobé que el filtro no dejaba nada fuera. Encontré un fallo real: no leía los lotes, y
+> una licitación tenía su CPV de software escondido dentro de un lote. Lo arreglé. Luego eché una red mucho más
+> amplia sobre las 250 descartadas baratas, y todo era ruido. Por último comparé con el buscador oficial: sin filtrar
+> salen 213 porque cuenta cualquier anuncio de ese día; filtrando por 'Publicada' salen 46, y las expliqué una a una."

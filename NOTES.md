@@ -99,14 +99,22 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 - **Alcance decidido por Álvaro:** las licencias y suscripciones de software comercial **entran**, con la
   subcategoría `licencias_saas`. El hardware puro y las telecomunicaciones **se excluyen**. Los contratos mixtos
   (equipos + software) y la ciberseguridad van a **dudosos**.
+- **Lotes (decidido por Álvaro el 01-12):** el reto pide licitaciones, y un lote es solo una parte de una
+  licitación. Por eso la lista principal se decide con el **importe total**. Si el total es ≥ 70.000 € pero algún
+  **lote informático** es < 70.000 €, la licitación va a **dudosas**, con el lote indicado: no cuenta como
+  respuesta al reto, pero sigue siendo una oportunidad de trabajo. Los CPV de los lotes también cuentan como señal.
 - **Revisión manual:** las 32 candidatas con importe válido o no informado tienen una decisión escrita a mano
   (incluir / dudoso / excluir, con subcategoría y motivo) en `data/out/revision_manual.csv`, que el filtro lee.
-- **Resultado:** 575 → 59 con alguna señal informática → **12 seleccionadas**, 4 dudosas y 43 excluidas
-  (27 por importe y 16 por revisión). Por debajo de 70.000 € no hay ningún desarrollo a medida: los contratos de
+- **Resultado (actualizado en el paso 3b, con los lotes):** 575 → 60 con alguna señal informática →
+  **12 seleccionadas**, 4 dudosas y 44 excluidas (27 por importe y 17 por revisión). La candidata nueva es
+  P4103400J-2026/000463-PCA, que entra por los CPV de sus lotes y se excluye a mano. Por debajo de 70.000 € no hay ningún desarrollo a medida: los contratos de
   desarrollo o mantenimiento evolutivo del día superan todos el límite. Quedan 10 de licencias/SaaS, 1 de IA
   (Reus) y 1 de web (ICUB).
 - Revisada y descartada (sin señal suficiente): 2026-02, Fundación Mobility Lab, 42.000 €. Es un servicio de
   comunicación y difusión (CPV 79340000), no de software.
+- Revisada en el barrido de falsos negativos y descartada: PA-SS-LIC/2027/000003 (Agencia SEKUENS, Asturias),
+  11.658 €. Es una auditoría externa ISO 9001 + ENS (Esquema Nacional de Seguridad), es decir, una certificación de
+  cumplimiento, no software, IA ni desarrollo web. Aunque toque la ciberseguridad, Álvaro decide excluirla.
 - Casos frontera: lista aparte con el motivo. Ya detectados en el paso 1:
   - Sin IVA < 70.000 pero con IVA ≥ 70.000 (p. ej. Alcorcón 2026073_ASEs: 62.119,90 / 75.165,08 €).
   - Importe sin IVA = 0, es decir, no informado (p. ej. Navantia 5100076819, con valor estimado de 1.200.000 €).
@@ -123,6 +131,15 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 3 | 2026-065 (Calvià 2000; placsp) | Seleccionada frente a la web: importes, objeto, plazo, ¿es SaaS? | Coincide. 60.450 € sin IVA / 73.144,50 € con IVA: el aviso de IVA ≥ 70.000 es correcto |
 | 3 | CONMIX-0310/2026 (Ajuntament de Reus; agregadas) | Lo mismo; ¿es de verdad IA o software? | Coincide. La web muestra un importe con IVA de 34.099,93 € que el feed no trae |
 | 3 | 006_26001719 (Institut de Cultura de Barcelona; agregadas) | Lo mismo; ¿es desarrollo web? | Coincide. La web muestra un importe con IVA de **70.124,10 €**, por encima de 70.000, y el filtro no avisaba (ver Errores) |
+| 3b | P4103400J-2026/000463-PCA (Ayto. de Coria del Río; placsp, 5 lotes) | Lotes leídos del feed (nombre, importe, CPV) frente a la web | Coincide. El único lote < 70.000 € (lote 3, 68.471,13 €) es hardware de red, paneles y megafonía; el de software (lote 5) cuesta 96.038,57 €. Excluida |
+| 3b | S-04790-2026 (RTVE, Londres; placsp, 2 lotes) | Excluida a mano: ¿el lote con CPV 48732000 (software de seguridad) es una licencia? | No: el lote es solo instalar el firewall de la línea y no menciona licencias. Exclusión correcta (telecomunicaciones) |
+| 3b | 1126.1026R (Diputación de Cáceres; placsp) | Excluida a mano: megafonía con CPV 48952000 | Coincide todo. El CPV 48952000 es "sistemas de megafonía" aunque empiece por 48. Exclusión correcta |
+| 3b | 2026/AR42U/00003495E (Intendente de Ferrol; placsp) | Excluida a mano: barco puerta con CPV 30200000 | Solo equipo y material informático + asistencia técnica de ingeniería; nada de software. Exclusión correcta |
+| 3b | DSA-458/2026 (Aena; placsp) | Excluida a mano: reparación de aviónica | Es radiocomunicaciones (reparación de equipos). Exclusión correcta |
+| 3b | Barrido de falsos negativos (250 no candidatas < 70.000 € o sin importe) | Claude leyó los 250 títulos; Álvaro revisó varias y una muestra aleatoria de 10 (semilla 24112026) | Ningún falso negativo. Solo un caso dudoso (PA-SS-LIC/2027/000003, auditoría ISO 9001 + ENS), excluido. La red amplia atrapó 83, todas ruido ("programa" europeo, "dominio público", "red de alcantarillado"…): confirma que no hay que añadir palabras genéricas al filtro |
+| 3b | 172/2026/148 (Ayto. de Paterna, firewall; placsp) | Excluida por importe: ¿el importe usado es el presupuesto base sin IVA y no el valor estimado? | Coincide: presupuesto base sin IVA de 87.920,64 € (> 70.000). Exclusión correcta |
+| 3b | EJIE-2026-154 (EJIE, Gobierno Vasco, suscripciones Microsoft; agregadas) | Lo mismo, en la plataforma de Euskadi | Coincide: 133.391,40 € sin IVA. La web muestra un importe con IVA de unos 160.000 € (el feed no lo trae). Exclusión correcta |
+| 3b | 2026/22706/034 (AEMPS, BIFAP; placsp, 2 lotes) | Lo mismo, y los importes de los lotes frente a la columna nueva `importes_lotes` | Coincide: 1.302.336 € sin IVA (no el valor estimado de 2.604.672 €); lote 1 de 280.225 € y lote 2 de 1.022.112 €, como el feed. Los dos lotes > 70.000: exclusión correcta |
 | 2 | 2.26/30108.0216 (ADIF - Presidencia; placsp) | Fila del CSV `all_2026-11-24.csv` frente a la página de la PLACSP: expediente, órgano, objeto, importes, fecha de publicación, fin de plazo | Todo coincide |
 | 2 | X2026002034 (Ajuntament d'Hostalric; agregadas, contractaciopublica.cat) | Lo mismo, frente a la plataforma catalana | Todo coincide |
 | 2 | IBZ-132/2026 (Aena, Aeropuerto de Ibiza; placsp, elegida al azar) | Lo mismo, frente a la página de la PLACSP | Todo coincide |
@@ -137,6 +154,41 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 2 | Al verificar el CSV, "ningún enlace funcionaba" y parecía que la web estaba en mantenimiento | Se estaba abriendo la columna B (`entry_id`), que tiene forma de URL pero es solo un identificador (§3.1.1); el enlace real estaba escondido en la columna S | Reordenar el CSV: `enlace` pasa a la columna C y el identificador se renombra a `id_feed` y va al final |
 | 3 | La licitación de Reus pide un "xatbot" y la lista de palabras clave no lo detectaba (entró solo por su CPV) | El término catalán de chatbot no estaba en la lista | Añadido `xatbot` a las palabras clave |
 | 3 | El ICUB (57.953,80 € sin IVA) pasó sin aviso, pero con IVA cuesta 70.124,10 € | El feed de agregadas no trae el importe con IVA, así que el aviso de IVA ≥ 70.000 no se podía calcular | Aviso preventivo cuando sin IVA × 1,21 ≥ 70.000, y columna `importe_con_iva_web` en la revisión manual con los valores leídos en la web |
+
+## Contraste con el buscador oficial de la PLACSP (01-12, a mano en el navegador)
+- Búsqueda: CPV 72000000 y 48000000, fecha de publicación del 24/11/2026 al 24/11/2026.
+  - **Sin filtro de estado salen 213.** El buscador cuenta cualquier anuncio de ese día: adjudicaciones,
+    formalizaciones, modificaciones, republicaciones… y seguramente también contratos menores.
+  - **Con estado "Publicada" salen 46.** Para ver las licitaciones a las que todavía se puede presentar una oferta,
+    hay que filtrar por estado.
+- Lo mismo medido en el feed de la PLACSP (CPV 72/48, contando también los de los lotes): 117 licitaciones tienen
+  algún anuncio fechado el 24-11 (42 adjudicaciones, 42 formalizaciones, 30 anuncios de licitación…), 156 tienen su
+  última modificación ese día, y solo **21** se publicaron por primera vez ese día (nuestro criterio).
+- De los 30 anuncios de licitación (`DOC_CN`) fechados el 24-11, 9 son republicaciones de licitaciones publicadas
+  antes (del 18-10 al 23-11), y se excluyen bien.
+- **Cruce uno a uno de las 46 "Publicada"** (Álvaro hizo capturas; Claude las transcribió y buscó cada expediente en los ZIP):
+  - 35 están en nuestra lista de CPV 72/48: 19 de placsp y las 16 de agregadas.
+  - 4 son republicaciones de la tabla de 9: 20261015-00373, CP00155/2026, DTC-445/2026 y 26/ANT/54046.
+  - 7 no estaban en nuestra lista, pero las 7 están en los ZIP con la **primera publicación antes del 24-11**: 067-26
+    (16-11), 1223/2026 (20-11), 2026/ETSAE0921/00001827E (06-11), CONTR 2026 0000164144 (23-11), 11/2026/PA (23-11),
+    CON-2026-SE-0044 (03-11) y 2026/SP03032007/0000000707E (22-11). El 24-11 solo tuvieron una republicación, un
+    documento nuevo (`DOC_CD`) o una modificación sin anuncio.
+  - **Conclusión: la fecha del buscador es la de última modificación**, no la de primera publicación. 067-26 no tiene
+    ningún anuncio con fecha 24-11 y sale igual. Ninguna licitación publicada por primera vez el 24-11 falta en
+    nuestra lista.
+  - De las nuestras, no salen en el buscador P4103400J-2026/000463-PCA (CPV de software solo dentro de los lotes;
+    parece que el buscador solo mira el CPV general) y S-04790-2026 (motivo sin confirmar).
+  - Error de lectura corregido: 2026/SP03032007/0000000707E (MENSADEF) no es la republicada
+    2026/SP03032007/00000759E. Se parecen porque las publica el mismo órgano.
+- Encontradas también en el buscador: 2026-065, 2026CONTRA000112 y 1126.1026R, entre otras.
+- **Categoría aparte, "frontera de fecha" (decisión de Álvaro):** el resultado solo lleva licitaciones publicadas
+  el 24-11. Las informáticas de menos de 70.000 € que el buscador muestra como del 24-11, pero que se publicaron
+  antes, son casos extraordinarios: **no entran en el resultado ni se procesan en el paso 4**. Solo quedan
+  documentadas aquí: 067-26 (10.500 €, 1.ª publicación el 16-11), 1223/2026 (33.057,85 €, 20-11),
+  2026/ETSAE0921/00001827E (51.595 €, 06-11) y 26/ANT/54046 (34.500 € según la web, 13-11). CP00155/2026 (53.170 €)
+  ni siquiera sería del tema: es un servicio de publicación de ofertas de empleo en un portal, no software.
+- **Caso frontera de fecha:** DNA 412/2026 (mantenimiento de licencias SAP). Se publicó en el perfil el 23-11 y en
+  el DOUE el 24-11. Con nuestro criterio es del 23-11, así que no entra en la lista.
 
 ## Limitaciones
 - El robots.txt de la PLACSP prohíbe el acceso automático, así que feeds y pliegos se descargan a mano. Esto

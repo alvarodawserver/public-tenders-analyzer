@@ -1,8 +1,9 @@
 """Select the day's tenders about web development, software and AI with a budget below 70,000 EUR.
 
 Two stages:
-1. Automatic signals: IT CPV codes, related CPV codes and specific keywords in the object, plus the
-   amount check (budget WITHOUT VAT, 0 < amount < 70,000).
+1. Automatic signals: IT CPV codes (of the tender or of any of its lots), related CPV codes and
+   specific keywords in the object, plus the amount check (budget WITHOUT VAT, 0 < amount < 70,000).
+   A total >= 70,000 with some lot below 70,000 is sent to manual review (at most "dudoso").
 2. Manual review: every candidate with a valid (or missing) amount gets a decision written by hand in
    data/out/revision_manual.csv (incluir / dudoso / excluir + subcategory + reason). Candidates with
    no decision yet are reported as pending.
@@ -63,8 +64,12 @@ def parse_amount(text):
 
 
 def signals(row):
-    """Automatic signals for one tender."""
-    cpvs = [c for c in row["cpv"].split(";") if c]
+    """Automatic signals for one tender. CPV codes of the lots count too: some tenders only
+    declare their software CPV inside a lot."""
+    cpvs = []
+    for c in row["cpv"].split(";") + row["cpv_lotes"].split(";"):
+        if c and c not in cpvs:
+            cpvs.append(c)
     text = row["objeto"]
     words = {m.group(0).lower() for m in KEYWORDS.finditer(text)}
     words |= {m.group(0) for m in KEYWORD_IA.finditer(text)}
@@ -93,6 +98,14 @@ def amount_status(row, review):
     if sin_iva is None or sin_iva == 0:
         return "no_informado", warnings
     if sin_iva >= MAX_AMOUNT:
+        # Rule chosen by Alvaro: the total decides, but a tender whose total is >= 70,000 and that
+        # has some lot below 70,000 is not dropped automatically: it goes to manual review and,
+        # at most, to "dudoso".
+        lots = [parse_amount(a) for a in row["importes_lotes"].split(";")]
+        cheap = [f"lote {i}: {a:.2f}" for i, a in enumerate(lots, 1) if a and a < MAX_AMOUNT]
+        if cheap:
+            warnings.append("total >= 70.000 pero con lotes < 70.000 (" + "; ".join(cheap) + ")")
+            return "lote_bajo_70k", warnings
         return "supera_70k", warnings
     if con_iva is not None and con_iva >= MAX_AMOUNT:
         warnings.append("importe con IVA >= 70.000 (entra por el criterio sin IVA)")
@@ -152,6 +165,10 @@ def main():
             # we cannot claim it is below 70,000 if the amount is not in the feed
             row["decision"] = "dudoso"
             row["motivo"] += " | importe sin IVA no informado en el feed"
+        if status == "lote_bajo_70k" and row["decision"] == "incluir":
+            # the tender as a whole is above the limit; only some lot is below it
+            row["decision"] = "dudoso"
+            row["motivo"] += " | importe total >= 70.000; solo algún lote está por debajo"
         {"incluir": selected, "dudoso": borderline, "excluir": excluded}[row["decision"]].append(row)
 
     write_csv(OUT / "candidates.csv", candidates, columns)
@@ -166,6 +183,8 @@ def main():
         print(f"  PENDING [{row['fuente']}] {row['expediente']} | {row['importe_sin_iva'] or '-'} | "
               f"cpv_it={row['cpv_it'] or '-'} rel={row['cpv_relacionado'] or '-'} "
               f"kw={row['palabras_clave'] or '-'} | {row['objeto'][:90]!r}")
+        if row["avisos"]:
+            print(f"      avisos: {row['avisos']}")
 
 
 if __name__ == "__main__":

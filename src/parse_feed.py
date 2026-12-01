@@ -38,7 +38,8 @@ PP = "cac:ProcurementProject"
 # opening it in a browser fails, so it goes at the end with the other technical columns.
 COLUMNS = [
     "fuente", "expediente", "enlace", "estado", "organo", "objeto", "tipo_contrato", "procedimiento",
-    "cpv", "importe_sin_iva", "importe_con_iva", "valor_estimado", "fecha_publicacion",
+    "cpv", "importe_sin_iva", "importe_con_iva", "valor_estimado",
+    "num_lotes", "importes_lotes", "cpv_lotes", "fecha_publicacion",
     "fin_plazo_fecha", "fin_plazo_hora", "pcap_url", "ppt_url", "baja_feed", "updated", "id_feed",
 ]
 
@@ -71,12 +72,33 @@ def first_cn_date(cfs):
     return min(other) if other else ""
 
 
+def lot_info(cfs):
+    """Lots of the tender (spec §4.11): count, budget without VAT of each lot, and their CPV codes.
+
+    Each lot has its own cac:ProcurementProject inside cac:ProcurementProjectLot. Some tenders
+    only put their CPV codes inside the lots, so ignoring lots hides them from the filter.
+    """
+    lots = cfs.findall("cac:ProcurementProjectLot", NS)
+    amounts = [txt(lot, f"{PP}/cac:BudgetAmount/cbc:TaxExclusiveAmount") for lot in lots]
+    cpvs = []
+    for lot in lots:
+        for c in lot.findall(f"{PP}/cac:RequiredCommodityClassification/cbc:ItemClassificationCode", NS):
+            if c.text and c.text.strip() not in cpvs:
+                cpvs.append(c.text.strip())
+    return {
+        "num_lotes": str(len(lots)) if lots else "",
+        "importes_lotes": ";".join(amounts),  # same order as the lots; '' where a lot has no amount
+        "cpv_lotes": ";".join(cpvs),
+    }
+
+
 def to_row(source, entry, cfs, pub_date):
     """Flatten one <entry> into a CSV row (amounts kept as the original text)."""
     budget = f"{PP}/cac:BudgetAmount"
     deadline = "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod"
     link = entry.find("a:link", NS)
     return {
+        **lot_info(cfs),
         "fuente": source,
         "id_feed": txt(entry, "a:id"),
         "expediente": txt(cfs, "cbc:ContractFolderID"),
@@ -156,6 +178,10 @@ def main():
         writer.writeheader()
         writer.writerows(all_rows)
     print(f"total: {len(all_rows)} rows -> {out_file.relative_to(ROOT)}")
+    with_lots = [r for r in all_rows if r["num_lotes"]]
+    extra_cpv = sum(1 for r in with_lots
+                    if set(r["cpv_lotes"].split(";")) - set(r["cpv"].split(";")) - {""})
+    print(f"with lots: {len(with_lots)} (of them, {extra_cpv} have CPV codes that appear only inside the lots)")
 
 
 if __name__ == "__main__":
