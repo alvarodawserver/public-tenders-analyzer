@@ -1,0 +1,39 @@
+{
+  "expediente": "PcPG/2026/829652",
+  "ref_organo": "AMT-2027-0009",
+  "organo": "Agencia para la Modernización Tecnológica de Galicia (AMTEGA)",
+  "titulo": "Contratación del suministro de las suscripciones del software comercial para la textualización y el dictado Invox en el Instituto de Medicina Legal de Galicia",
+  "enlace": "https://www.contratosdegalicia.gal/licitacion?N=829652",
+  "categoria": "seleccionada",
+  "documentos": ["PCAP.pdf (PCAP con Hoja de Especificaciones, en castellano)", "FTC829652_1.pdf (PPT)", "FAE829652_1.pdf (resolución de aprobación)", "ANEXO_correccion_errores.pdf (corrección de la resolución; solo cambia el régimen de recursos)"],
+  "que_piden": {
+    "texto": "Suministro durante 3 años (2027-2029) de la suscripción anual de la suite Invox Medical para el Instituto de Medicina Legal de Galicia (IMELGA), con un máximo de 10 usuarios concurrentes o 3.000 informes al mes: dictado por voz, transcripción automática de audio a texto y generación de informes estructurados con IA (Invox Genesis, Invox Dictation e Invox Aura). Incluye las actualizaciones y el soporte técnico del fabricante. La empresa debe ser distribuidor autorizado de Invox.",
+    "fuente": "PPT ap. 2, pág. 4: \"suministro de las suscripciones anuales de la solución comercial 'Invox Medical' … (Invox Genesis, Invox Dictation y Invox Aura) … con un límite de hasta 10 usuarios concurrentes o un máximo de 3.000 informes mensuales\"; PPT ap. 4, págs. 5-6"
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": "24.000,00 €", "fuente": "PCAP, Hoja de Especificaciones, ap. 2.1, pág. 2 (8.000 € por anualidad × 3, ap. 2.5, pág. 3)"},
+    "importe_con_iva": {"valor": "29.040,00 € (IVA 5.040,00 €)", "fuente": "PCAP, Hoja de Especificaciones, ap. 2.2 y 2.3, págs. 2-3"},
+    "valor_estimado": {"valor": "24.000,00 €", "fuente": "PCAP, Hoja de Especificaciones, ap. 2.4, pág. 3"},
+    "duracion": {"valor": "3 años desde la activación de las suscripciones (la primera, el 01-05-2027, al terminar la suscripción actual). Anualidades de 9.680 € con IVA en 2027, 2028 y 2029.", "fuente": "PCAP, Hoja de Especificaciones, ap. 16.1, pág. 7, y ap. 3, pág. 4"},
+    "prorrogas": {"valor": "No", "fuente": "PCAP, Hoja de Especificaciones, ap. 2.4, pág. 3 (\"Posibilidad de prórroga: no\") y ap. 16.3, pág. 7"},
+    "forma_pago": {"valor": "3 facturas, una por anualidad, cuando se confirme la activación anual del software. Importe = unidades × precio unitario anual ofertado. Factura electrónica en el Sistema Electrónico de Facturación de la Xunta (SEF). Pago según el art. 198 LCSP. Sin revisión de precios.", "fuente": "PCAP, Hoja de Especificaciones, ap. 21.2, págs. 9-10: \"El pago se hará en 3 facturas, correspondiendo a las 3 anualidades previstas\"; ap. 2.6, pág. 4"}
+  },
+  "baremo": {
+    "total_puntos": "100 (único criterio: precio)",
+    "criterios": [
+      {"criterio": "Precio", "puntos": "100", "como": "Fórmula sobre el porcentaje de baja de cada oferta respecto a la más barata. Con una sola oferta, 100 puntos."}
+    ],
+    "formula_precio": {"texto": "Con 2 a 5 ofertas admitidas: Vi = 100 × (Bi / Be)^(1/(8 − n)). Con más de 5: Vi = 100 × (Bi / Be)^(1/2). Vi = puntos (0-100), Bi = baja de la oferta valorada, Be = baja de la oferta más económica, n = número de ofertas admitidas. La baja es el porcentaje de rebaja sobre el presupuesto sin IVA.", "fuente": "PCAP, Hoja de Especificaciones, ap. 8.1.2, pág. 6 (el texto extraído aplana la fracción y el exponente; comprobada a mano en el PDF)"},
+    "baja_anormal": {"texto": "Se presume temeraria la oferta cuya baja (Bi) supere en 10 o más puntos porcentuales la baja de referencia (Br). Con 5 ofertas o menos, Br = media de las bajas. Con más de 5, Br = media de las bajas que estén dentro de la media ± una desviación típica.", "fuente": "PCAP, Hoja de Especificaciones, ap. 19.1, pág. 8"}
+  },
+  "cierre": {
+    "plazo_pliego": {"texto": "A las 14:00 del día indicado en la publicación oficial del anuncio.", "fuente": "PCAP, Hoja de Especificaciones, ap. 13.1, pág. 7: \"finalizará a las 14:00 horas del día indicado en la publicación oficial\""},
+    "fecha_hora": {"valor": "11-12-2026, 14:00", "fuente": "Anuncio oficial (feed de la PLACSP, plataformas agregadas; Plataforma de Contratos de Galicia)", "comprobacion": "La hora (14:00) coincide con la del pliego. El pliego no fija el número de días, así que la fecha no se puede contrastar con una regla."},
+    "lugar": {"texto": "Solo electrónicamente, en el Sistema de Licitación Electrónica de la Xunta de Galicia (SILEX): www.conselleriadefacenda.es/silex", "fuente": "PCAP, Hoja de Especificaciones, ap. 14.1, pág. 7"}
+  },
+  "notas": [
+    "El feed de agregadas trae 29.040 € como importe sin IVA, pero es el importe con IVA: el pliego da 24.000 € sin IVA (ver NOTES.md, errores del paso 3b).",
+    "La plataforma usa el número PcPG/2026/829652; la referencia del órgano en los pliegos es AMT-2027-0009.",
+    "La fórmula del precio sale aplanada en el texto extraído; se comprobó a mano en el PDF (pág. 6)."
+  ]
+}

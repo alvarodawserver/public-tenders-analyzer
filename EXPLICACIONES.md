@@ -487,3 +487,104 @@ fichas y maquetarlas en el Excel/CSV y en el PDF, sin copiar nada a mano.
 - Santander: la escala de experiencia salta de "3 o 4 entornos" a "6 o 7" y no dice cuánto vale tener 5.
 - Madrid: prevé empezar el contrato el 1-12-2026, antes de que acabe el plazo de ofertas (11-12-2026).
 - AMB (BIMcollab): el PPT lleva en la cabecera el número de expediente de otra licitación (los portátiles).
+- Galicia (Invox): el feed manda 29.040 € como importe "sin IVA", pero es el importe **con** IVA; el pliego dice
+  24.000 € sin IVA. Por eso el pliego manda sobre el feed.
+- Vitoria (CA-Plex): el pliego da el valor estimado como 44.628,09 € en una línea y 44.628,08 € en el total.
+
+### Las dos fórmulas de precio nuevas, con un ejemplo
+Primero, un concepto: la **baja** es cuánto rebaja una oferta el presupuesto, en porcentaje.
+Presupuesto de 24.000 € y oferta de 20.000 € → baja = (24.000 − 20.000) / 24.000 = **16,67 %**.
+
+**Galicia: Vi = 100 × (Bi / Be)^(1/(8 − n))**
+- `Bi` = baja de la oferta que se puntúa, `Be` = baja de la oferta más barata, `n` = número de ofertas.
+- Ejemplo con 2 ofertas: A ofrece 20.000 € (baja del 16,67 %) y B ofrece 22.000 € (baja del 8,33 %).
+  - A es la más barata: (16,67 / 16,67) = 1 → **100 puntos**.
+  - B: (8,33 / 16,67) = 0,5. Con n = 2, el exponente es 1/(8 − 2) = 1/6, y 0,5^(1/6) = 0,89 → **89 puntos**.
+  - Con una fórmula lineal (sin exponente), B sacaría solo 50. **El exponente suaviza las diferencias.**
+- Si hubiera 5 ofertas, el exponente sería 1/3 y B sacaría 79. Con más de 5 se usa 1/2 y sacaría 71.
+- **Idea para el vídeo:** cuantas más empresas se presentan, más pesa la diferencia de precio. Con pocas ofertas,
+  rebajar mucho apenas da ventaja, y así se desanima a hacer bajas temerarias.
+
+**Vitoria: Puntos = 75 × (baja de la oferta / baja máxima), con una baja máxima mínima del 10 %**
+- Es una regla de tres: la oferta con la mayor baja saca los 75 puntos y las demás, en proporción.
+- La trampa: si la mayor baja es inferior al 10 %, se calcula como si fuera del 10 %.
+  - Ejemplo: A rebaja un 8 % y B un 5 %. La mayor baja (8 %) es inferior al 10 %, así que se usa 10 %.
+  - A: 75 × 8/10 = **60 puntos**; B: 75 × 5/10 = **37,5 puntos**.
+  - Sin esa regla, A sacaría 75 puntos por rebajar solo un 8 %. Así **nadie se lleva todos los puntos de precio
+    con una rebaja simbólica**.
+- Los otros 25 puntos no dependen del precio: 2 por cada año de experiencia por encima de 5 (máximo 10) y 0,5 por
+  cada consulta extra de soporte que se ofrezca (máximo 15). Todo es automático: no hay ningún criterio "a juicio"
+  de un técnico.
+
+---
+
+## Paso 6 — El resultado final: `src/build_result.py`
+
+### Qué problema resuelve
+Ya tenemos 12 fichas JSON, una por licitación, con los 4 bloques y la fuente de cada dato. Pero un JSON no se
+entrega: quien corrige quiere **un documento que se lea**. Este script junta las 12 fichas y las convierte en:
+- `data/out/resultado.csv`: una fila por licitación, para abrir en Excel, filtrar y ordenar.
+- `data/out/resultado.html`: el informe maquetado (portada, resumen, una ficha por licitación, anexos).
+- `data/out/resultado.pdf`: el mismo informe en PDF, que es el entregable.
+
+**No lee los pliegos ni descarga nada.** Solo lee ficheros que ya tenemos en `data/out/`. Toda la "inteligencia"
+(leer los pliegos) se hizo en el paso 5; este paso solo **maqueta**. Si corregimos un dato en una ficha, basta con
+volver a ejecutar el script y el PDF sale actualizado.
+
+### Cómo se ejecuta
+```powershell
+.\.venv\Scripts\python.exe src\build_result.py           # CSV + HTML + PDF
+.\.venv\Scripts\python.exe src\build_result.py --no-pdf  # solo CSV + HTML
+```
+
+### Qué hace, paso a paso
+1. **Carga las fichas** (`load_cards`): lee todos los `.json` de `data/out/bloques/` (no los de `excluidas/`) y los
+   ordena por **fecha de cierre**, de la más urgente a la menos. Para una empresa eso es lo útil: saber cuál hay
+   que preparar primero.
+2. **Comprueba que no falta ninguna** (`check_cards_match_selection`): compara los expedientes de las fichas con los
+   de `selected.csv`. Si sobra o falta alguna, se para con un error en vez de generar un PDF incompleto. Es una
+   **red de seguridad**: un programa que falla en voz alta es mejor que uno que se equivoca en silencio.
+3. **Escribe el CSV** (`write_csv`): una fila por licitación con todos los campos. El baremo se resume en una
+   columna ("Precio (80); Memoria técnica (20)") porque una tabla no cabe en una celda.
+4. **Escribe el HTML** (`render_html`): la portada con la fuente y los criterios, la tabla resumen, una sección por
+   licitación (`render_card`), el anexo del art. 85 y la lista de dudosas (`render_borderline`).
+5. **Imprime el PDF** (`print_pdf`): abre el HTML con Microsoft Edge **sin ventana** y le dice "imprímelo en PDF".
+
+### Decisiones y por qué
+- **¿Por qué HTML → PDF y no una librería de PDF?** Hacer tablas con HTML y CSS es sencillo y todo el mundo lo
+  conoce. Las librerías de PDF (reportlab, etc.) obligan a colocar cada cosa con coordenadas. Además Edge ya está
+  instalado en Windows, así que **no añadimos ninguna dependencia** (CLAUDE.md pide preguntar antes de añadirlas).
+- **"Headless"** significa "sin cabeza", es decir, sin ventana: el navegador funciona igual, pero nadie lo ve. Es
+  como pulsar Ctrl+P → "Guardar como PDF", pero desde un programa. Si Edge fallara, se puede hacer a mano: abrir
+  `resultado.html` en el navegador e imprimir a PDF.
+- **Perfil temporal (`--user-data-dir`)**: si ya tienes Edge abierto, un `msedge.exe` nuevo le pasaría el trabajo a
+  esa ventana y terminaría enseguida sin hacer el PDF. Con un perfil propio y temporal, el Edge headless es
+  independiente.
+- **La "Á" de la ruta**: el HTML se abre con `html_path.as_uri()`, que convierte la ruta en
+  `file:///C:/Users/%C3%81lvaro/...`. La `Á` se escribe codificada (`%C3%81`), como exige una URL. (Al hacer una
+  captura con PowerShell sin codificarla, la página salía en blanco: justo el problema del que avisaba CLAUDE.md.)
+- **CSV con `;` y `utf-8-sig`**: el Excel en español espera el punto y coma como separador (la coma es el decimal).
+  `utf-8-sig` añade una marca invisible al principio (BOM) para que Excel lea bien las tildes y el €.
+- **`html.escape`** (función `esc`): si un título trae un `<` o un `&`, el navegador lo tomaría por código HTML.
+  `escape` lo convierte en texto seguro. Hay que hacerlo con todo el texto que viene de fuera.
+- **Las fuentes, en gris y pequeño** (`src()`): el reto pide los datos "sacados directamente de los pliegos". Cada
+  dato lleva debajo el documento, el apartado y la página, para comprobarlo en segundos.
+- **Se borra el PDF viejo antes de generar el nuevo**: si Edge fallara, no queremos que un PDF antiguo pase por
+  bueno.
+- **Las dudosas, solo con enlace y motivo**: no responden al reto (son contratos mixtos de equipos y software),
+  pero así quien corrija ve que se encontraron y por qué se apartaron.
+- **Anexo del art. 85 RGLCAP**: cinco pliegos solo dicen "según el art. 85". Se resume la norma una vez al final,
+  dejando claro que ese texto es de la ley y no del pliego.
+
+### Funciones pequeñas que conviene entender
+- `parse_deadline("09-12-2026, 23:59")` → `datetime(2026, 12, 9, 23, 59)`, con una expresión regular. Hace falta
+  para poder ordenar: como texto, "02-12" y "28-12" no se ordenan bien por mes.
+- `fmt_eur(25200)` → `"25.200,00 €"`. Python escribe `25,200.00` (formato inglés) y la función cambia comas por
+  puntos usando una "X" como paso intermedio, para que no se pisen.
+- `short_amount(...)`: en la tabla resumen solo cabe el importe, así que se corta lo que va entre paréntesis.
+
+### Frase resumen para el vídeo
+"El último script no lee los pliegos: solo junta las 12 fichas que ya habíamos verificado y las maqueta. Sale un
+CSV para Excel y un PDF con una página por licitación, ordenadas por fecha de cierre y con la fuente de cada dato
+debajo, para que cualquiera pueda comprobarlo. El PDF lo imprime Edge sin ventana, así que no añadí ninguna
+librería nueva."

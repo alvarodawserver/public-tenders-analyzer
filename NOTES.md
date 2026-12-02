@@ -157,6 +157,9 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 5 | 2026-065 (Calvià 2000, A3INNUVA) | Baremo de la ficha frente al PCAP, pág. 12 | Coincide: 80 puntos de valoración económica y 20 de criterios sujetos a juicio de valor |
 | 5 | 006_26001719 (ICUB) | Fórmula del precio, que en el PDF es una imagen | Álvaro la leyó en el PCAP, pág. 21: Puntuación = ((precio unitario máx. − precio ofertado) / (precio unitario máx. − mejor precio ofertado)) × puntos máx. |
 | 5 | 8004330008-2026-0011604 (Diputació de Tarragona) | Fórmula del precio reconstruida (el texto extraído aplanó la fracción) | Correcta: Pv = [1 − ((Ov − Om)/IL) × (1/VP)] × P, la de la Directriu 1/2020 |
+| 5 | 914787/26 (AMB, BIMcollab) | Fórmula del precio, que en el PDF es una imagen | Álvaro la leyó en el PCAP, pág. 8: Pot = ((Pr − Of) / (Pr − Oe)) × 100. Encaja con las condiciones del texto (la oferta más baja saca 100 puntos y la igual al importe de referencia, 0) |
+| 5 | PcPG/2026/829652 (AMTEGA, Invox) | Fórmula del precio reconstruida del texto aplanado | Álvaro la leyó en el PCAP, pág. 6: exponente 1/(8−n). Correcta |
+| 6 | PcPG/2026/829652 (Galicia), 2026/CO_SSUM/0046 (Vitoria) y una tercera al azar | Ficha del PDF final frente a la página real de la licitación: importes, fecha de cierre y baremo | Todo coincide. Álvaro confirma que la estructura responde a lo que pide el reto |
 | 2 | 2.26/30108.0216 (ADIF - Presidencia; placsp) | Fila del CSV `all_2026-11-24.csv` frente a la página de la PLACSP: expediente, órgano, objeto, importes, fecha de publicación, fin de plazo | Todo coincide |
 | 2 | X2026002034 (Ajuntament d'Hostalric; agregadas, contractaciopublica.cat) | Lo mismo, frente a la plataforma catalana | Todo coincide |
 | 2 | IBZ-132/2026 (Aena, Aeropuerto de Ibiza; placsp, elegida al azar) | Lo mismo, frente a la página de la PLACSP | Todo coincide |
@@ -174,6 +177,10 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
 | 3b | En el feed de agregadas, PcPG/2026/829652 (AMTEGA, Galicia) trae 29.040 € como importe **sin** IVA, pero su resolución de aprobación (FAE829652_1.pdf) dice "Orzamento base de licitación (con IVE): 29.040,00 €" y "Valor estimado (sen IVE): 24.000,00 €" | La plataforma gallega parece enviar en `TaxExclusiveAmount` el importe **con** IVA (24.000 × 1,21 = 29.040) | No cambia la selección: con o sin IVA está por debajo de 70.000. Las otras dos gallegas candidatas (829642 y 829643) superan 70.000 incluso quitando el IVA. En el resultado se usa el importe del pliego, no el del feed |
 | 5 | Algunas fórmulas de precio no aparecen en el texto extraído (Madrid 300/2026/00590, ICUB 006_26001719, AMB 914787/26) o salen desordenadas (Tarragona, Presidència) | En esos PDF la fórmula es una imagen, o una fracción que pypdf aplana en una sola línea | Revisión a mano en el PDF. Madrid, ICUB y Tarragona ya están comprobadas; la de la AMB sigue pendiente y su ficha lo indica |
 | 5 | PR-2027-50 (Presidència) estaba entre las dudosas | En el paso 3 solo se había leído el objeto; el PPT aclara que es revisión manual de documentos (unos 10 min por documento) con una herramienta corporativa ya existente | Álvaro la pasa a **excluida** en `revision_manual.csv`. Su ficha se guarda en `data/out/bloques/excluidas/` como justificación |
+| 5 | La fórmula del precio de Galicia (PcPG/2026/829652) sale aplanada: "Vi=100×( Bi Be ) 1 8−n" | Fracción y exponente en el PDF, que pypdf convierte en una sola línea | Reconstruida como Vi = 100 × (Bi/Be)^(1/(8−n)) (2-5 ofertas) y ^(1/2) (más de 5). Álvaro la comprobó en el PDF, pág. 6: correcta |
+| 5 | El PCAP de Vitoria (2026/CO_SSUM/0046) da el valor estimado como 44.628,09 € y, en el total de la misma tabla, 44.628,08 € | Errata de redondeo del propio pliego | Se usa 44.628,09 € (coincide con el feed y con el tipo de licitación) y se anota en la ficha |
+| 6 | Una captura del HTML hecha con Edge desde PowerShell salía en blanco | La ruta con "Á" no estaba codificada en la URL `file:///` | El script usa `Path.as_uri()`, que la codifica (`%C3%81`). El PDF salió bien a la primera |
+| 6 | En el PDF, los enlaces de la tabla de dudosas se partían en trozos ilegibles dentro de una columna estrecha | Las URL largas no caben en una celda | Las dudosas pasan a ser una lista con el enlace a todo el ancho |
 | 4 | El PPT de 914787/26 (BIMcollab, AMB) lleva en la cabecera "Exp. 914778/2026", que es el número de otra licitación del mismo día (82 portátiles) | Error de copia del propio órgano en el documento | El contenido del PPT sí es de BIMcollab, así que es el documento correcto. Se anota para no confundirse |
 
 ## Contraste con el buscador oficial de la PLACSP (01-12, a mano en el navegador)
@@ -210,6 +217,14 @@ el anuncio de licitación se republica en el perfil cada vez que se corrige o se
   ni siquiera sería del tema: es un servicio de publicación de ofertas de empleo en un portal, no software.
 - **Caso frontera de fecha:** DNA 412/2026 (mantenimiento de licencias SAP). Se publicó en el perfil el 23-11 y en
   el DOUE el 24-11. Con nuestro criterio es del 23-11, así que no entra en la lista.
+
+## Resultado final (paso 6, 02-12)
+- `src/build_result.py` junta las 12 fichas de `data/out/bloques/` y genera `data/out/resultado.csv` (una fila por
+  licitación), `resultado.html` y `resultado.pdf` (28 páginas, impreso con Edge headless, sin dependencias nuevas).
+- Orden: por fecha de cierre. Al final van un anexo con el art. 85 del RGLCAP (5 pliegos solo remiten a él) y las 3
+  dudosas, solo con enlace y motivo (decisión de Álvaro: no tienen ficha completa).
+- Ninguna ficha necesitó "No encontrado en el pliego": todos los datos aparecen en los pliegos. La fecha de cierre
+  sale del anuncio oficial cuando el pliego solo da una regla, y la ficha lo dice.
 
 ## Limitaciones
 - El robots.txt de la PLACSP prohíbe el acceso automático, así que feeds y pliegos se descargan a mano. Esto

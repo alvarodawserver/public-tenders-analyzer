@@ -22,7 +22,7 @@
     "criterios": [
       {"criterio": "Importe total (IVA excluido) de las suscripciones BIMcollab", "puntos": "100", "como": "Proporcional entre la oferta más baja (100 p) y el importe de referencia (0 p); por encima del importe de referencia, exclusión"}
     ],
-    "formula_precio": {"texto": "Criterio de proporcionalidad: la oferta con el importe total mínimo obtiene 100 puntos, una oferta igual al importe de referencia obtiene 0 y la que lo supere queda excluida. La expresión de la fórmula está como imagen en el PDF y no se pudo extraer como texto (pendiente de comprobar en el PDF).", "fuente": "PCAP cláusula 10, págs. 7-8"},
+    "formula_precio": {"texto": "Pot = ((Pr − Of) / (Pr − Oe)) × 100, donde Pr = importe de referencia, Of = oferta valorada y Oe = oferta más económica (importes sin IVA). La oferta más baja obtiene 100 puntos, una oferta igual al importe de referencia obtiene 0 y la que lo supere queda excluida. El significado de las letras se deduce de esas condiciones del pliego.", "fuente": "PCAP cláusula 10, pág. 8 (la fórmula es una imagen; leída a mano en el PDF)"},
     "baja_anormal": {"texto": "Según los parámetros del artículo 85 del RGLCAP (art. 149 LCSP).", "fuente": "PCAP cláusula 10, pág. 8: \"d'acord amb els paràmetres establerts a l'art. 85 del RGLCAP\""}
   },
   "cierre": {
@@ -30,5 +30,5 @@
     "fecha_hora": {"valor": "09-12-2026, 14:00", "fuente": "Ficha de la publicación en la Plataforma de Serveis de Contractació Pública: \"Termini de presentació d'ofertes: 09/12/2026 14:00:00\"; coincide con el feed", "comprobacion": "El pliego remite al anuncio, así que no hay regla con la que contrastarlo."},
     "lugar": {"texto": "Electrónicamente, en un único archivo digital, con la herramienta de presentación telemática de la Plataforma de Serveis de Contractació Pública (perfil del contratante de la AMB).", "fuente": "PCAP cláusula 11.6, pág. 9"}
   },
-  "notas": ["El PPT lleva en la cabecera \"Exp. 914778/2026\", que es el número de otra licitación de la AMB (82 portátiles); su contenido sí es de BIMcollab.", "El PPT dice que el mantenimiento actual tenía validez \"fins el mes d'octubre de 2024\", una fecha que no encaja con un contrato que empieza en 2027 (probablemente texto copiado de una licitación anterior).", "La fórmula del precio es una imagen en el PDF."]
+  "notas": ["El PPT lleva en la cabecera \"Exp. 914778/2026\", que es el número de otra licitación de la AMB (82 portátiles); su contenido sí es de BIMcollab.", "El PPT dice que el mantenimiento actual tenía validez \"fins el mes d'octubre de 2024\", una fecha que no encaja con un contrato que empieza en 2027 (probablemente texto copiado de una licitación anterior).", "La fórmula del precio es una imagen en el PDF; se leyó a mano en la pág. 8."]
 }
